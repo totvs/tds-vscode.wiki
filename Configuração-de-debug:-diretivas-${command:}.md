@@ -1,4 +1,3 @@
-# Configuração de debug: diretivas ${command:}
 
     {
         "type": "totvs_language_web_debug",
