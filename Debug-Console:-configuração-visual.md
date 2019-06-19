@@ -1,1 +1,0 @@
-# Debug Console: configuração visual
