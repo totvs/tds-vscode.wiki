@@ -65,33 +65,38 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
     * Tipo: _totvs_language_debug_, usa o SmartClient Desktop.
       Preencha o arquivo `launch.json` de acordo com seu ambiente e necessidas, como no exemplo abaixo.
 
->`{`
-`"type": "totvs_language_debug",`
-`"request": "launch",`
-`"name": "Totvs Language Debug",`
-`"program": "${command:AskForProgramName}",`
-`"cwb": "${workspaceFolder}",`
-`"smartclientBin": "/home/mansano/_c/totvs12/bin/smartclient/smartclient"`
-`}`
+```json
+{
+  "type": "totvs_language_debug",
+  "request": "launch",
+  "name": "Totvs Language Debug",
+  "program": "${command:AskForProgramName}",
+  "cwb": "${workspaceFolder}",
+  "smartclientBin": "/home/mansano/_c/totvs12/bin/smartclient/smartclient"
+}
+```
 
     * Tipo: _totvs_language_web_debug_, usa o SmartClient Html.
       Preencha o arquivo `launch.json` de acordo com seu ambiente e necessidas, como no exemplo abaixo..
 
-`{`
-"type": "totvs_language_web_debug",
-"request": "launch",
-"name": "Totvs Language Debug",
-"program": "${command:AskForProgramName}",
-"cwb": "${workspaceFolder}",
-"smartclientUrl": "<http://localhost:8080>"
-}`
+```json
+{
+  "type": "totvs_language_web_debug",
+  "request": "launch",
+  "name": "Totvs Language Debug",
+  "program": "${command:AskForProgramName}",
+  "cwb": "${workspaceFolder}",
+  "smartclientUrl": "<http://localhost:8080>"
+}
+```
 
-*Nota:* Abra o arquivo `settings.json` e informe a chave `totvsLanguageServer.web.navigator`, com o caminho completo do seu navegador web.
+*Nota:* Abra o arquivo _settings.json_ e informe a chave _totvsLanguageServer.web.navigator_, com o caminho completo do seu navegador web.
 
->`{`
-"totvsLanguageServer.welcomePage": false,
-"totvsLanguageServer.web.navigator": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
-`}`
+```json
+{
+  ...
+  "totvsLanguageServer.web.navigator": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+}
 
 ### Criando uma configuração de debug com assistente
 
