@@ -65,32 +65,33 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
     * Tipo: _totvs_language_debug_, usa o SmartClient Desktop.
       Preencha o arquivo `launch.json` de acordo com seu ambiente e necessidas, como no exemplo abaixo.
 
->``{``
-"type": "totvs_language_debug",
-"request": "launch",
-"name": "Totvs Language Debug",
-"program": "${command:AskForProgramName}",
-"cwb": "${workspaceFolder}",
-"smartclientBin": "/home/mansano/_c/totvs12/bin/smartclient/smartclient"
-``}``
+>`{`
+`"type": "totvs_language_debug",`
+`"request": "launch",`
+`"name": "Totvs Language Debug",`
+`"program": "${command:AskForProgramName}",`
+`"cwb": "${workspaceFolder}",`
+`"smartclientBin": "/home/mansano/_c/totvs12/bin/smartclient/smartclient"`
+`}`
 
     * Tipo: _totvs_language_web_debug_, usa o SmartClient Html.
       Preencha o arquivo `launch.json` de acordo com seu ambiente e necessidas, como no exemplo abaixo..
 
->``{``
+`{`
 "type": "totvs_language_web_debug",
 "request": "launch",
 "name": "Totvs Language Debug",
 "program": "${command:AskForProgramName}",
 "cwb": "${workspaceFolder}",
 "smartclientUrl": "<http://localhost:8080>"
-``}``
+}`
 
-*Nota:* Abra o arquivo `settings.json` e informe a chave "", com o caminho completo do seu navegador web.
->``{``
+*Nota:* Abra o arquivo `settings.json` e informe a chave `totvsLanguageServer.web.navigator`, com o caminho completo do seu navegador web.
+
+>`{`
 "totvsLanguageServer.welcomePage": false,
 "totvsLanguageServer.web.navigator": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
-``}``
+`}`
 
 ### Criando uma configuração de debug com assistente
 
@@ -119,6 +120,8 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 * Quando a depuração "parar" ao breakpoint, abra a visão `Debug Console` na parte inferior da tela.
 * Digite uma operação ou variável AdvPL disponivel em seu ambiente de depuração.
 * Analise os dados retornados de acordo com sua necessidade.
+
+Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wiki/Debug-Console-configura%C3%A7%C3%A3o-visual), você tem detalhes de como customizar o visual desta visão.
 
 ![Debug Console](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/DebugConsole.gif)
 
