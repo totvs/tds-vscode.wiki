@@ -1,8 +1,6 @@
-# Monitor de Servidores
+## Acionamento
 
-# Acionamento
-
-* Após conectado a um servidor, acione o ícone de monitoramento existente no título da visão de servidores.
+Após conectado a um servidor, acione o ícone de monitoramento existente no título da visão de servidores.
 
 ![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/monitor%20server.png)
 
