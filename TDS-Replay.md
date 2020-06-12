@@ -69,11 +69,11 @@ Para criar um executor do TDSReplay, pressione (**ctrl + p** no Windows / Linux 
 
 > **Atenção:** Os executores do TDSReplay e do depurador convencional **não são compatíveis**.
 
- ![TDSReplay Executor Command](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LauncherCommand.PNG)
+ ![TDSReplay Executor Command](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/LauncherCommand.PNG)
 
  ## Tela do Executor
 
- ![TDSReplay Executor Screen](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LaunchConfigScreen.PNG)
+ ![TDSReplay Executor Screen](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/LaunchConfigScreen.PNG)
 
 
 ## Campos do Executor:
@@ -99,7 +99,7 @@ Essa opção vai omitir da **Linha do Tempo** os fontes que não estiverem dispo
 
 Pressione `Save ou Save/Close`, adicionando o executor arquivo arquivo `launch.json` e habilitando seu uso.
 
- ![TDSReplay Executor Json](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LauncherJson.PNG)
+ ![TDSReplay Executor Json](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/LauncherJson.PNG)
 
 ## Analisando o arquivo
 
@@ -111,11 +111,11 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
 > O tempo de importação varia de acordo com o tamanho do arquivo gravado, e também com os filtros utilizados.
 
- ![Import Progress](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/ImportProgress.PNG)
+ ![Import Progress](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/ImportProgress.PNG)
 
  Após a o término da importação será exibida em uma nova aba a visão de **`Linha do Tempo`**, permitindo sua reposição em tela, como na imagem abaixo:
 
-  ![Time Line Example](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/TimeLineExample1.PNG)
+  ![Time Line Example](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/TimeLineExample1.PNG)
 
   A partir deste ponto o processo segue exatamente como um depuração convencional.
 
@@ -123,7 +123,7 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
   > **Importante**: Ao desabilitar a opção **`Ignore Source Not Found`**, os fontes não localizados serão exibidos na cor **`vermelha`**, apenas para `informação`, e **`não poderão ser selecionados`**. Note também o aumento no número de páginas da Linha do Tempo.
 
- ![Ingore Source Not Found unchecked](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/TimeLineView-IgnoreSourceNotFoundUnchecked.PNG)
+ ![Ingore Source Not Found unchecked](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/TimeLineView-IgnoreSourceNotFoundUnchecked.PNG)
 
  ## Variáveis
 
@@ -131,8 +131,8 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
  > **Importante**: Não é possível executar expressões durante a depuração do TDSReplay, pois este processo é apenas uma **"foto"** do que aconteceu, e não está associado a um AppServer em execução.
 
- ![Watch Variables](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/WatchViewAndDebugConsole.PNG)
+ ![Watch Variables](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/WatchViewAndDebugConsole.PNG)
 
  > Caso um fonte tenha sido **`filtrado na importação`**, e uma `variável` teve seu valor atribuído nesse fonte, será exibida a mensagem: **`N/A (Value exists in a source that was filtered)`**, como no exemplo abaixo.
 
-![Variable Filtered](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/VariableFilteredEx.PNG)
+![Variable Filtered](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/VariableFilteredEx.PNG)
