@@ -1,69 +1,138 @@
-# TDS Replay 2.0
+# TDSReplay 2.0
 
-> `ATENÇÃO`: Essa funcionalidade está em desenvolvimento e por enquanto deve ser usada apenas por pessoas AUTORIZADAS.
+> `ATENÇÃO`: Essa funcionalidade está em desenvolvimento, informaremos sua liberação pelos canais oficiais da TOTVS.
 
-O TDS Replay permite fazer uma depuração em um arquivo gravado no ambiente em o problema ocorre, fazendo com que dessa forma não seja necessário o envio de grandes arquivos e longos processos de montagem de ambiente para reprodução do problema.
+O TDSReplay é uma ferramenta investigativa que permite tirar uma foto do
+**ERP TOTVS** no momento exato de uma ocorrência, seja um erro de
+processamento ou execução, ou mesmo uma falha crítica que interrompa a
+execução do sistema.
 
-## Instalação:
+Ele captura um conjunto de informações que permitirá a investigação pelo
+Suporte da TOTVS, sem a necessidade de montagens de ambiente, cópias de
+RPO ou Bancos de Dados.
 
-O TDS Replay já faz parte do plugin tds-vscode portanto não é necessário nenhum procedimento adicional para sua instalação.
+O **TDSReplay 2.0** foi aprimorado para acelerar e facilitar a obtenção
+das informações, e está disponível a partir das seguintes versões:
 
-## Executor:
+-   Release 25
+    -   **AppServer** igual ou superior a 17.3.0.20
+-   Release 27
+    -   **AppServer** igual ou superior a 19.3.0.2
 
-* Para criar um executor do TDS Replay, basta chamar o comando (Usando a opção `ctrl + p` ou `command+p` no Mac) `TDSReplay: Configure Launchers`.
- > `Atenção:` O executor do TDS Replay e do depurador normal possuem parâmetros diferentes como pode ser verificado mais abaixo.
+# Obtendo os dados para investigação
 
- ![TDS Replay Executor Command](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LauncherCommand.PNG)
+Agora a obtenção dos dados poderá ser feita **diretamente pelo usuário**
+do sistema, da seguinte maneira:
 
- * Após acionar o comando, será mostrada a tela abaixo:
+1.  Acesse a rotina que deve ser investigada a partir do ERP TOTVS.
 
- ![TDS Replay Executor Screen](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LaunchConfigScreen.PNG)
+2.  Para iniciar a gravação da ocorrência pressione **Shift+F6**, abrindo o painel com as informações do sistema.
+
+3.  Pressione o botão **Avançar** até selecionar a opção **Rastrear Fontes**.
+
+4.  Confirme com o Suporte da TOTVS a necessidade de **Gerar fontes de Lib**, caso necessário marque a opção.
+
+5.  Pressione o botão **Iniciar**, aguarde o início do processo, e pressione o botão **Concluir**.
+- ![](https://github.com/ricardomansano/Exemplos/blob/master/tdsreplay_get_file.png)
+
+6.  Execute a rotina até o ponto que reproduza a ocorrência / problema.
+
+7.  Caso haja uma falha crítica que interrompa a execução do sistema, o arquivo será automaticamente salvo.
+
+8.  Em qualquer outro caso de falha, como calculo, processo, etc, pressione novamente **Shift+F6**.
+
+9.  Pressione o botão **Avançar** até **Rastrear Fontes**.
+
+10. Pressione o botão **Finalizar**.
+
+11. O arquivo com as informações será gerado na **pasta do SmartClient** de sua estação, como no exemplo abaixo.
+
+12. Anexe o arquivo gerado ao seu chamado.
+- ![](https://github.com/ricardomansano/Exemplos/blob/master/tdsreplay_file_generate.png).
+
+13. Por fim, caso ainda não tenha feito, pressione o botão **Concluir** no painel com as informações do sistema.
+
+# Investigando as informações coletadas
+
+As informações obtidas serão utilizadas pelo **Suporte da TOTVS** durante a
+investigação.
+
+## Instalando o Executor do TDSReplay no VSCode
+
+O TDSReplay **faz parte do plugin tds-vscode**, para mais informações
+acesse:
+[*https://marketplace.visualstudio.com/items?itemName=totvs.tds-vscode*](https://marketplace.visualstudio.com/items?itemName=totvs.tds-vscode)
+
+## Configurando o Executor
+
+Para criar um executor do TDSReplay, pressione (**ctrl + p** no Windows / Linux ou **command+p** no Mac), e selecione a opção **`TDSReplay: Configure Launchers`**.
+
+> **Atenção:** Os executores do TDSReplay e do depurador convencional **não são compatíveis**.
+
+ ![TDSReplay Executor Command](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LauncherCommand.PNG)
+
+ ## Tela do Executor
+
+ ![TDSReplay Executor Screen](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LaunchConfigScreen.PNG)
 
 
-## Campos do executor:
+## Campos do Executor:
 
-* `Choose Launcher`: Escolha na caixa de seleção um executor do TDS Replay criado previamente para ser editado ou caso esteja criando um novo, digite o nome.
+* **`Choose Launcher`**: 
+Essa opção é uma caixa de seleção, caso necessite alterar um executor já cadastrado selecione o mesmo, caso esteja criando um novo, apenas digite seu nome.
 
-* `File`: Informe/Selecione o arquivo do TDS Replay já gravado.
+* **`File`**: 
+Informe/Selecione o arquivo do TDSReplay obtido pelo cliente.
 
-* `Password`: Informe nesse campo a senha do arquivo (A qual deve ter sido informada por quem realizou a gravação) ou deixe em branco caso no momento da gravação nenhuma senha foi usada.
+* **`Password`**: 
+Por padrão a senha será omitida durante a gravação dos dados, então deixe este campo em branco.
 
-* `Include Sources`: Informe nesse campo os fontes que deseja importar. Esse campo aceita o caractere curinga asterisco (*) para auxiliar no filtro de fontes, ou pode ser informado apenas o asterisco para importar todos os fontes. Note que ao usar o asterisco para importar tudo o que foi gravado, pode ter um grande impacto no tempo de importação e performance da execução.
+* **`Include Sources`**: 
+No momento do tratamento das informações é possível filtrar o conjunto de fontes que **deseja importar**.
+  *  > utilize o curinga asterisco (**\***) para auxiliar no filtro, e a vírgula (**,**) como separador dos filtros, ex: **FINA04\*.PRW,MAT\*03\***, ou utilize um único asterisco (**\***) para importar todos os fontes, porém atente que este processo **terá um grande impacto** sobre o tempo de importação e sobre a performance da execução durante a investigação.
 
-* `Exclude Sources`: Informe nesse campo fontes que, após passarem pelo filtro acima, devem ser desconsiderados. Esse campo é útil para situações onde é necessário importar todo um conjunto de fontes, exceto, um ou outro desse mesmo conjunto. Por exemplo: É necessário importar todos os fontes MATA (MATA01.PRW, MATA02.PRW, MATA03.PRW e etc) exceto o MATA03.PRW, portanto, o campo Include Sources deve conter o filtro: MATA* e o campo Exclude Sources o filtro MATA03.PRW para que este não seja importado.
+* **`Exclude Sources`**: 
+Essa opção permite filtrar o fontes que **deseja ignorar** durante a investigação, e aceita curingas da mesma maneira que o `Include Sources`.
 
-* `Ignore sources not found in workspace (debugging)`: Essa opção não tem impacto na importação, mas na execução onde os fontes que foram importados, ou seja, que passaram pelos filtros acima, não foram encontrado na pasta/workspace aberto pelo usuário, portanto não deve ser mostrados na visão de linha do tempo.
+* **`Ignore sources not found in workspace (debugging)`**: 
+Essa opção vai omitir da **Linha do Tempo** os fontes que não estiverem disponíveis para investigação.
 
-Após clicar em `Save ou Save/Close`, o executor é adicionado ao arquivo launch.json e o executor fica disponível para ser selecionado pelo VSCode.
+Pressione `Save ou Save/Close`, adicionando o executor arquivo arquivo `launch.json` e habilitando seu uso.
 
- ![TDS Replay Executor Json](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LauncherJson.PNG)
+ ![TDSReplay Executor Json](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/LauncherJson.PNG)
 
+## Analisando o arquivo
 
-## Execução:
+O primeiro passo é a importação do arquivo, que será feito **uma única vez**, em sua primeira execução.
 
-Ao lançar o executor do TDS Replay, será iniciado primeiramente o `processo de importação` das informações, caso esse processo ainda não tenha sido feito. O VSCode irá apresentar uma notificação com o progresso deve aparecer uma nova saída na visão `Output` onde o progresso também será informado em modo texto.
+Selecione na visão **Run** (no painel à esquerda) o executor que inseriu no passo anterior, ele estará disponível na caixa de seleção superior, conforme imagem anterior.
 
-> O tempo de importação pode variar de `poucos minutos` a `várias horas`, dependendo do `tamanho do arquivo` gravado e dos que foi informado nos campos `Source Include` e `Source Exclude`.
+O VSCode irá apresentar uma notificação com o progresso, e também, na visão `Output`, irá exibir o progresso em modo texto.
+
+> O tempo de importação varia de acordo com o tamanho do arquivo gravado, e também com os filtros utilizados.
 
  ![Import Progress](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/ImportProgress.PNG)
 
- Após a o término da importação, será aberto automaticamente a visão de `Linha do Tempo`. Por limitações do VSCode, essa visão é uma WebView e será aberta em um novo “quadro” que pode ser fechado e aberto usando os comandos do VSCode, ou reposicionado da forma que achar melhor dentro do editor.
+ Após a o término da importação será exibida em uma nova aba a visão de **`Linha do Tempo`**, permitindo sua reposição em tela, como na imagem abaixo:
 
   ![Time Line Example](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/TimeLineExample1.PNG)
 
-  Nesse ponto, o processo funciona praticamente como uma `depuração normal`. Note que ao usar um `Step Over` (ou `F10` no VSCode) a linha correspondente da execução será posicionada também na visão de Linha do Tempo. É possível também selecionar diretamente na linha do tempo, fazendo que a depuração seja posicionada exatamente no fonte e linha selecionados.
+  A partir deste ponto o processo segue exatamente como um depuração convencional.
 
-> Obs.: Note abaixo, que ao desabilitar a opção `Ignore Source Not Found`, os fontes não encontrados aparecem na cor `vermelha`, apenas para `verificação`, e `não podem ser selecionados`. Note também, como `aumenta o número de páginas`.
+  > Note que ao utilizar um `Step Over` (ou `F10`) a linha correspondente da execução será posicionada também na visão de **Linha do Tempo**, da mesma forma, selecionando um item na Linha do Tempo a depuração irá selecionar a linha correspondente no código fonte. 
 
+  > **Importante**: Ao desabilitar a opção **`Ignore Source Not Found`**, os fontes não localizados serão exibidos na cor **`vermelha`**, apenas para `informação`, e **`não poderão ser selecionados`**. Note também o aumento no número de páginas da Linha do Tempo.
 
  ![Ingore Source Not Found unchecked](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/TimeLineView-IgnoreSourceNotFoundUnchecked.PNG)
 
  ## Variáveis
 
- Como mostrado na imagem abaixo, a visão Debug Console funciona como na visão AdvPL Commands do TDS Eclipse, onde é possível informar valores de variáveis para serem mostrados. Porém o TDS Replay possui uma limitação onde não é possível entrar expressões para serem avaliadas, já que essa execução não possui um servidor e nem é uma depuração em tempo real.
+ Da mesma forma que a depuração convencional, os valores das variaveis são exibidos nos painéis **Variables** e **Watches**.
 
-   ![Watch Variables](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/WatchViewAndDebugConsole.PNG)
+ > **Importante**: Não é possível executar expressões durante a depuração do TDSReplay, pois este processo é apenas uma **"foto"** do que aconteceu, e não está associado a um AppServer em execução.
 
-   É importante observar também que se caso um fonte tenha sido `filtrado na importação`, e uma `variável` teve seu valor `atribuído nesse fonte`, será mostrado a seguinte mensagem: `N/A (Value exists in a source that was filtered)` conforme mostrado na figura abaixo.
+ ![Watch Variables](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/WatchViewAndDebugConsole.PNG)
+
+ > Caso um fonte tenha sido **`filtrado na importação`**, e uma `variável` teve seu valor atribuído nesse fonte, será exibida a mensagem: **`N/A (Value exists in a source that was filtered)`**, como no exemplo abaixo.
 
 ![Variable Filtered](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/TDSReplay/VariableFilteredEx.PNG)
