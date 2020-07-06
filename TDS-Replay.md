@@ -20,7 +20,7 @@ das informações, e está disponível a partir das seguintes versões:
     -   **AppServer** igual ou superior a 19.3.0.2
 
 ```
-Importante:
+##Importante:
 
 A gravação do TDSReplay para o SmartClient WebApp (HTML) estará disponível 
 para build de AppServer igual ou superior a 19.3.1.0
