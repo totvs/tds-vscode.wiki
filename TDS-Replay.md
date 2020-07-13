@@ -15,9 +15,13 @@ O **TDSReplay 2.0** foi aprimorado para acelerar e facilitar a obtenção
 das informações, e está disponível a partir das seguintes versões:
 
 -   Release 25
-    -   **AppServer** igual ou superior a 17.3.0.20
+    -   **AppServer** igual ou superior a **17.3.0.20**
 -   Release 27
-    -   **AppServer** igual ou superior a 19.3.0.2
+    -   **AppServer** igual ou superior a **19.3.0.2**
+-   LIB
+    -   Igual ou superior a Label **20200727**
+-   Plugin do VsCode
+    - **TDS-VSCode** igual ou superior a 1.0.6
 
 
 > `IMPORTANTE`:
