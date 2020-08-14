@@ -2,6 +2,7 @@
 
 > `ATENÇÃO`: Essa funcionalidade está em desenvolvimento, informaremos sua liberação pelos canais oficiais da TOTVS.
 
+[Vídeo Aula](https://www.youtube.com/watch?v=iU2UOtQ6GGI)
 [![Vídeo Aula](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/VideoTDSReplay.PNG)](https://www.youtube.com/watch?v=iU2UOtQ6GGI "TDS Replay 2.0")
 
 O TDSReplay é uma ferramenta investigativa que permite tirar uma foto do
