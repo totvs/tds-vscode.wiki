@@ -2,7 +2,7 @@
 
 > `ATENÇÃO`: Essa funcionalidade está em desenvolvimento, informaremos sua liberação pelos canais oficiais da TOTVS.
 
-[Veja o TDS Replay na prática](https://www.youtube.com/watch?v=iU2UOtQ6GGI)
+<a href="https://www.youtube.com/watch?v=iU2UOtQ6GGI" target="_blank">Vídeo Aula</a>
 
 O TDSReplay é uma ferramenta investigativa que permite tirar uma foto do
 **ERP TOTVS** no momento exato de uma ocorrência, seja um erro de
