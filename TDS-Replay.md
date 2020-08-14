@@ -2,8 +2,8 @@
 
 > `ATENÇÃO`: Essa funcionalidade está em desenvolvimento, informaremos sua liberação pelos canais oficiais da TOTVS.
 
-[Vídeo Aula](https://www.youtube.com/watch?v=iU2UOtQ6GGI)
-[![Vídeo Aula](https://github.com/ricardomansano/Exemplos/blob/master/tdsreplay_get_file.png)](https://www.youtube.com/watch?v=iU2UOtQ6GGI "TDS Replay 2.0")
+[![Vídeo Aula](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/VideoTDSReplay.PNG)]
+(https://www.youtube.com/watch?v=iU2UOtQ6GGI "TDS Replay 2.0")
 
 O TDSReplay é uma ferramenta investigativa que permite tirar uma foto do
 **ERP TOTVS** no momento exato de uma ocorrência, seja um erro de
