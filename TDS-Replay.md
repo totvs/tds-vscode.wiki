@@ -19,18 +19,18 @@ O **TDSReplay 2.0** foi aprimorado para acelerar e facilitar a obtenção
 das informações, e está disponível a partir das seguintes versões:
 
 -   Release 25
-    -   **AppServer** igual ou superior a **17.3.0.20**
+    -   **AppServer** igual ou superior a **19.3.1.0 (obrigatório BIN 19)**
 -   Release 27
-    -   **AppServer** igual ou superior a **19.3.0.2**
+    -   **AppServer** igual ou superior a **19.3.1.0**
 -   LIB
-    -   Igual ou superior a Label **20200727**
+    -   Igual ou superior a Label **20200908**
 -   Plugin do VsCode
-    - **TDS-VSCode** igual ou superior a 1.0.6
+    - **TDS-VSCode** igual ou superior a **1.2.1**, mais informações acesse: https://marketplace.visualstudio.com/items?itemName=totvs.tds-vscode
 
 
 > `IMPORTANTE`:
 > A gravação do TDSReplay para o SmartClient WebApp (HTML) estará disponível 
-> para build de AppServer igual ou superior a 19.3.1.0
+> para build de AppServer igual ou superior a **19.3.1.0**
 
 
 # Obtendo os dados para investigação
