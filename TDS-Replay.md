@@ -123,7 +123,7 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
 > O tempo de importação varia de acordo com o tamanho do arquivo gravado, e também com os filtros utilizados.
 
- ![Import Progress](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/tdsreplay/ImportProgress.PNG)
+ ![Import Progress](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/ImportProgress.PNG)
 
  Após a o término da importação será exibida em uma nova aba a visão de **`Linha do Tempo`**, permitindo sua reposição em tela, como na imagem abaixo:
 
