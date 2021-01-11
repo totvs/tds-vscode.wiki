@@ -149,7 +149,7 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
 ![Variable Filtered](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/VariableFilteredEx.PNG)
 
-### Tabelas
+## Tabelas
 
 As tabelas são apresentadas como um escopo de variáveis e podem ser acessadas como um array ou objeto.
 
