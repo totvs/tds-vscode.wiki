@@ -153,7 +153,7 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
 As tabelas são apresentadas como um escopo de variáveis e podem ser acessadas como um array ou objeto.
 
-É possível visualizar o conteúdo da tabela na visão **Expressions** apenas informando o nome dela.
+É possível visualizar o conteúdo da tabela na visão `**Expressions**` apenas informando o nome dela.
 
 A visão **Debug Console** também permite visualizar a tabela inteira, porém é preciso usar o comando: table:NOME_DA_TABELA
 
