@@ -148,3 +148,13 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
  > Caso um fonte tenha sido **`filtrado na importação`**, e uma `variável` teve seu valor atribuído nesse fonte, será exibida a mensagem: **`N/A (Value exists in a source that was filtered)`**, como no exemplo abaixo.
 
 ![Variable Filtered](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/VariableFilteredEx.PNG)
+
+### Tabelas
+
+As tabelas são apresentadas como um escopo de variáveis e podem ser acessadas como um array ou objeto.
+
+É possível visualizar o conteúdo da tabela na visão **Expressions** apenas informando o nome dela.
+
+A visão **Debug Console** também permite visualizar a tabela inteira, porém é preciso usar o comando: table:NOME_DA_TABELA
+
+Também é possível visualizar o conteúdo de um campo usando a visão **Expressions** ou a visão **Debug Console**. Para isso deve-se usar o formato: TABELA->CAMPO
