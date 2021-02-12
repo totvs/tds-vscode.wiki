@@ -47,7 +47,7 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 * Localize os diretórios de Includes que necessitar para seus projetos.
 * Pressione o botão `Salvar` para concluir.
 
-![Welcome Page](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/Welcome.gif)
+![Welcome Page](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Welcome.gif)
 
 ### Tela de boas vindas no Linux e MacOS
 
