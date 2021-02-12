@@ -143,13 +143,13 @@ A compilação efetuada a partir do editor, sempre irá recompilar o fonte, mant
 Tivemos reportes de problemas de encode abrindo fontes antes salvos no TDS, isso ocorre porque o encode original do VSCode é UTF8 e o do TDS é outro.
 Para garantir a compilação é necessário compatibilizar o encode da seguinte maneira:
  * No estado original o Fonte será mostrado desta maneira:<br/>
- ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/encoding/encoding1.png)
+ ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding1.png)
  * **Antes de editar/salvar qualquer fonte no VS** entre nas configurações do VS `Ctrl + ,`.
  * No campo de busca digite `encode` e selecione `Windows1252`.<br/>
  * Abra o fonte com o novo encode (reforçando que NÃO DEVE tê-lo salvo antes em UTF8)<br/>
- ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/encoding/encoding3.png)
+ ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding3.png)
  * Compile e/ou recompile o fonte e execute-o.<br/>
- ![Encoding 4](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/encoding/encoding4.png)
+ ![Encoding 4](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding4.png)
 
  Na abertura do workspace, perguntamos se o usuário deseja alterar o encoding para o padrão TOTVS e essa configuração é feita automaticamente.
 
