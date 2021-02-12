@@ -430,11 +430,11 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 
 * Quando conectamos em um servidor, salvamos usuário e senha para o seu determinado ambiente e ao reiniciar o VSCode (ou desconectar e conetar novamente) fazemos a reconexão automática do ultimo servidor selecionado sem precisar informar usuário e senha novamente. Existe um problema com o nosso algoritmo de decriptografia para Linux e não efetua a reconexão (não pede novamente usuário e senha para validação). Para contornar esse problema, clique sobre o ícone de engrenagem na visão de servidores:
 
-![Config](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/errosConhecidos/config.jpg)
+![Config](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/errosConhecidos/config.jpg)
 
 * Após abrir a configuração, vá até o final do arquivo e apague a sessão `savedTokens` (toda a parte selecionada, conforme a imagem). A cada conexão essa sessão será criada e para se conectar será necessário apaga-la.
 
-![Ini](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/errosConhecidos/ini.jpg)
+![Ini](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/errosConhecidos/ini.jpg)
 
 * Já estamos atuando no problema, não é necessário abertura de chamado para o caso.
 
