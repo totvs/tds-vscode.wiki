@@ -53,11 +53,11 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 
 * Na janela para escolha da pasta/arquivo é necessário mudar o filtro de `Custom Files` para `All Files`.
 
-![Welcome Page on Linux](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/welcome/Welcome_Linux1.png)
+![Welcome Page on Linux](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_Linux1.png)
 
-![Welcome Page on MacOS 1](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/welcome/Welcome_MacOS1.png)
-![Welcome Page on MacOS 2](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/welcome/Welcome_MacOS2.png)
-![Welcome Page on MacOS 3](https://raw.githubusercontent.com/totvs/tds-vscode/dev/imagens/welcome/Welcome_MacOS3.png)
+![Welcome Page on MacOS 1](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_MacOS1.png)
+![Welcome Page on MacOS 2](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_MacOS2.png)
+![Welcome Page on MacOS 3](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_MacOS3.png)
 
 ### Cadastro de servidores utilizando o assistente
 
@@ -66,7 +66,7 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 * Clique no botão `Salvar`.
 * Existe o atalho que para abertura do assistente: `CTRL + SHIFT + P` digite `TOTVS: Add Server`.
 
-![New server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/AddServer.gif)
+![New server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/AddServer.gif)
 
 ### Conexão com servidores
 
@@ -80,7 +80,7 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 > A conexão com servidores pode ser efetuada pela seleção do texto `[Selecionar servidor/ambiente]` na barra de ferramentas.
 > Ou pelo atalho `CTRL + SHIFT + P` digite `TOTVS: Select Server`.
 
-![Connect Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/ConnectServer.gif)
+![Connect Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/ConnectServer.gif)
 
 ### Cadastro de múltiplos ambientes
 
@@ -93,9 +93,9 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 
 * Após conectado a um servidor, acione o ícone de monitoramento existente no título da visão de servidores.
 
-![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/monitor%20server.png)
+![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/monitor%20server.png)
 
-![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/monitor%20server%202.png)
+![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/monitor%20server%202.png)
 
 > Detalhes de uso em [Monitor de Servidores](https://github.com/totvs/tds-vscode/wiki/Monitor-de-Servidores).
 
@@ -126,11 +126,11 @@ A compilação efetuada a partir do editor, sempre irá recompilar o fonte, mant
 
 * Para exibir essa tabela, selecione mais de um arquivo, compile e após a compilação será apresentada a pergunta a seguir: Clique em `Yes`.
 
-![ShowCompileResult](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/compile/askCompileResult.PNG)
+![ShowCompileResult](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/compile/askCompileResult.PNG)
 
 * A tabela abaixo será exibida, ordenada pela coluna de resultado.
 
-![TableCompileResult](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/compile/CompileResults.PNG)
+![TableCompileResult](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/compile/CompileResults.PNG)
 
 * Existe nas preferências uma maneira de habilitar e desabilitar a pergunta sobre a abertura da tabela.
 
@@ -143,13 +143,13 @@ A compilação efetuada a partir do editor, sempre irá recompilar o fonte, mant
 Tivemos reportes de problemas de encode abrindo fontes antes salvos no TDS, isso ocorre porque o encode original do VSCode é UTF8 e o do TDS é outro.
 Para garantir a compilação é necessário compatibilizar o encode da seguinte maneira:
  * No estado original o Fonte será mostrado desta maneira:<br/>
- ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding1.png)
+ ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/encoding/encoding1.png)
  * **Antes de editar/salvar qualquer fonte no VS** entre nas configurações do VS `Ctrl + ,`.
  * No campo de busca digite `encode` e selecione `Windows1252`.<br/>
  * Abra o fonte com o novo encode (reforçando que NÃO DEVE tê-lo salvo antes em UTF8)<br/>
- ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding3.png)
+ ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/encoding/encoding3.png)
  * Compile e/ou recompile o fonte e execute-o.<br/>
- ![Encoding 4](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding4.png)
+ ![Encoding 4](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/encoding/encoding4.png)
 
  Na abertura do workspace, perguntamos se o usuário deseja alterar o encoding para o padrão TOTVS e essa configuração é feita automaticamente.
 
@@ -171,7 +171,7 @@ Para garantir a compilação é necessário compatibilizar o encode da seguinte 
 
 * Suporte de chave de compilação em Linux e MAC a partir de 17/05/2019.
 
-![Compile Key](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/CompileKey.gif)
+![Compile Key](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/CompileKey.gif)
 
 ### Configuração de Include
 
@@ -183,7 +183,7 @@ Para garantir a compilação é necessário compatibilizar o encode da seguinte 
 * Para adicionar uma nova configuração de include separe por vírgula ou substitua o path existente.
   Ex:`"includes": ["C:/totvs/includes1","C:/totvs/includes2", "C:/totvs/includes3"]`.
 
-![Configure Include](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/Include.gif)
+![Configure Include](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Include.gif)
 
 ### Arquivos do pré compilador
 
@@ -242,7 +242,7 @@ Veja detalhes sobre como usar as diretivas [${command:}](https://link) e [passag
 * Será aberto um assistente de configuração de launcher que permite criar uma nova configuração ou editar uma configuração já existente.
 * Preencha as informações e clique em `Save`.
 
-![New Launcher](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/CreateLauncher.gif)
+![New Launcher](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/CreateLauncher.gif)
 
 ### Iniciando um debug
 
@@ -254,7 +254,7 @@ Veja detalhes sobre como usar as diretivas [${command:}](https://link) e [passag
 * Será exibido um campo para digitação do fonte que deseja depurar, ex: `u_teste`.
 * Pressione `Enter` para iniciar a depuração.
 
-![Start Debug](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/StartDebug.gif)
+![Start Debug](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/StartDebug.gif)
 
 ### Usando Debug Console
 
@@ -267,26 +267,26 @@ Veja detalhes sobre como usar as diretivas [${command:}](https://link) e [passag
 
 Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wiki/Debug-Console:-configura%C3%A7%C3%A3o-visual), você tem detalhes de como customizar o visual desta visão.
 
-![Debug Console](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/DebugConsole.gif)
+![Debug Console](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/DebugConsole.gif)
 
 ### Sincronismo de tabelas durante o debug
 
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/TableSync-ShowingTables.gif)
+![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-ShowingTables.gif)
 
 * O sincronismo de tabelas pode ser alterado por configuração de "launcher" pelo parâmetro: enableTableSync
 * Ele vem habilitado por padrão em uma nova configuração de execução.
 
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/TableSync-EnableTableSyncProperty.gif)
+![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-EnableTableSyncProperty.gif)
 
 * É possível alterar essa opção durante uma depuração pelo comando: "TOTVS: Toggle table sync". Note que ao usuar esse comando, o parâmetro do launcher é alterado, portanto a próxima depuração irá utilizar essa definição. Ou seja, caso tenha sido desabilitado, a próxima depuração iniciará com o sincronismo de tabelas desabilitado também.
 
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/TableSync-CommandToggleTableSync.gif)
+![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-CommandToggleTableSync.gif)
 
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/TableSync-CommandToggleChangingProperty.gif)
+![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-CommandToggleChangingProperty.gif)
 
 * É possível visualizar o conteúdo de uma tabela aberta usando a visão "Debug Console". Para isso digite o seguinte comando na visão: table:nome_da_tabela (ex.: table:SM0)
 
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/TableSync-DebugCommands.gif)
+![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-DebugCommands.gif)
 
 ### Debug no MacOS
 
@@ -321,7 +321,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Escolha o `nome do arquivo` de Patch desejado. (Quando não informado, o patch será gerado com o nome do RPO).
 * Efetue e geração do Patch pressionando o botão `Gerar`.
 
-![Patch Generate](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/GeneratePatchWizard.gif)
+![Patch Generate](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/GeneratePatchWizard.gif)
 
 ### Gerando um Patch (From Folder) utilizando o menu de contexto
 
@@ -332,7 +332,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Uma janela será aberta para coletar o nome do patch que será gerado. (Quando não informado, o patch será gerado com o nome do RPO).
 * Após as confirmações o patch será gerado no caminho desejado.
 
-![Patch Generate Folder](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/GeneratePatchWizardFromFolder.gif)
+![Patch Generate Folder](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/GeneratePatchWizardFromFolder.gif)
 
 ### Aplicando Patch utilizando o assistente
 
@@ -346,7 +346,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * No campo `Patch File` selecione o patch que deseja aplicar.
 * Confirme a aplicação.
 
-![Patch Apply](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/ApplyPatch.gif)
+![Patch Apply](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/ApplyPatch.gif)
 
 ### Aplicando Patch utilizando o menu de contexto
 
@@ -356,7 +356,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Selecione a opção `Patch Apply from file`.
 * Confirme a aplicação e o patch será aplicado.
 
-![Patch Apply from File](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/ApplyPatchMenu.gif)
+![Patch Apply from File](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/ApplyPatchMenu.gif)
 
 ## RPO
 
@@ -368,7 +368,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 
 * As mensagens de inicio e fim da desfragmentação serão exibidos no canto inferior direito.
 
-![Defrag RPO](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/DefragRPO.gif)
+![Defrag RPO](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/DefragRPO.gif)
 
 ### Deletar recursos do RPO
 
@@ -377,7 +377,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Confirme a exclusão.
 * A confirmação da exclusão será exibida no console e em mensagens no canto inferior esquerdo.
 
-![Delete File RPO](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/DeleteFromRPO.gif)
+![Delete File RPO](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/DeleteFromRPO.gif)
 
 ### Inspetor de Objetos do RPO
 
@@ -386,7 +386,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Abrirá um assistente com todos os arquivos que fazem parte do RPO, utilize o filtro para encontrar algum arquivo específico.
 * Também é possível abrir o assistente pelo atalho `CTRL + SHIFT + P` digitando `TOTVS: Objects inspector`.
 
-![Objects inspector](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/InspectObject.gif)
+![Objects inspector](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/InspectObject.gif)
 
 ### Inspetor de Funções do RPO
 
@@ -395,7 +395,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Abrirá um assistente com todos as funções que fazem parte do RPO, utilize o filtro para encontrar alguma função específica.
 * Também é possível abrir o assistente pelo atalho `CTRL + SHIFT + P` digitando `TOTVS: Functions inspector`.
 
-![Functions inspector](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/InspectFunction.gif)
+![Functions inspector](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/InspectFunction.gif)
 
 ## Geração de Client WS Protheus
 * É possível gerar arquivos ADVPL a partir de clients WSDL.
@@ -403,7 +403,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Preencha o campo `URL`, selecione um diretório e escreva o nome e extensão do arquivo protheus que será gerado no diretório especificado.
 * Após preencher, uma mensagem de sucesso avisará que tudo foi criado corretamente.
 
-![Generate WS](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/GenerateWS.gif)
+![Generate WS](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/GenerateWS.gif)
 
 ## Suporte
 
@@ -415,7 +415,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 
 * Reproduza o problema e selecione a opção `CTRL + SHIFT + P` digite `TOTVS: Off Logger Capture` ou na Barra inferior clique sobre o texto `Capturando logs...`. Os capturador será encerrado e um arquivo chamado `tdsSupport.zip` será gerado. Anexe esse arquivo ao chamado.
 
-![Logger](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/Logger.gif)
+![Logger](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Logger.gif)
 
 ### Desenvolvimento Colaborativo
 
@@ -430,11 +430,11 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 
 * Quando conectamos em um servidor, salvamos usuário e senha para o seu determinado ambiente e ao reiniciar o VSCode (ou desconectar e conetar novamente) fazemos a reconexão automática do ultimo servidor selecionado sem precisar informar usuário e senha novamente. Existe um problema com o nosso algoritmo de decriptografia para Linux e não efetua a reconexão (não pede novamente usuário e senha para validação). Para contornar esse problema, clique sobre o ícone de engrenagem na visão de servidores:
 
-![Config](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/errosConhecidos/config.jpg)
+![Config](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/errosConhecidos/config.jpg)
 
 * Após abrir a configuração, vá até o final do arquivo e apague a sessão `savedTokens` (toda a parte selecionada, conforme a imagem). A cada conexão essa sessão será criada e para se conectar será necessário apaga-la.
 
-![Ini](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/errosConhecidos/ini.jpg)
+![Ini](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/errosConhecidos/ini.jpg)
 
 * Já estamos atuando no problema, não é necessário abertura de chamado para o caso.
 
