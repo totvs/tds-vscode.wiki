@@ -346,7 +346,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * No campo `Patch File` selecione o patch que deseja aplicar.
 * Confirme a aplicação.
 
-![Patch Apply](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/ApplyPatch.gif)
+![Patch Apply](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/patch/open-wizard.gif)
 
 ### Aplicando Patch utilizando o menu de contexto
 
@@ -356,7 +356,7 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 * Selecione a opção `Patch Apply from file`.
 * Confirme a aplicação e o patch será aplicado.
 
-![Patch Apply from File](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/ApplyPatchMenu.gif)
+![Patch Apply from File](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/patch/apply-from-file.gif)
 
 ## RPO
 
