@@ -37,7 +37,7 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 * Se a visão `Output` não estiver visível ela pode ser ativada através do menu `View | Output` ou do atalho `CTRL + SHIFT + U`.
 * Certifique-se que a opção `AdvPL` esteja selecionada no combo (dropdown) da visão `Output`.
 
-![Output AdvPL](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/Output.gif)
+![Output AdvPL](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Output.gif)
 
 ### Tela de boas vindas
 
