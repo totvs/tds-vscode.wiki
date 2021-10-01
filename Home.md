@@ -45,6 +45,7 @@ Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP 
 * Esta tela será apresentada na primeira execução do plugin, assim que o primeiro fonte AdvPL for aberto.
 * Localize o `SmartClient.exe` (Windows) ou `smartclient` (Linux e Mac). O binário no MacOS encontra-se em `smartclient.app/Contents/MacOS/smartclient`
 * Localize os diretórios de Includes que necessitar para seus projetos.
+* **Nota** - Arquivos 4GL necessitam dos arquivos .SCH para conseguir compilar corretamente, portanto é necessário incluir um diretório de include que contenha também os arquivos de Schema
 * Pressione o botão `Salvar` para concluir.
 
 ![Welcome Page](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Welcome.gif)
@@ -182,6 +183,7 @@ Para garantir a compilação é necessário compatibilizar o encode da seguinte 
 * Já existe por padrão o diretório `"C:/totvs/includes"`.
 * Para adicionar uma nova configuração de include separe por vírgula ou substitua o path existente.
   Ex:`"includes": ["C:/totvs/includes1","C:/totvs/includes2", "C:/totvs/includes3"]`.
+* **Nota** - Arquivos 4GL necessitam dos arquivos .SCH para conseguir compilar corretamente, portanto é necessário incluir um diretório de include que contenha também os arquivos de Schema
 
 ![Configure Include](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Include.gif)
 
