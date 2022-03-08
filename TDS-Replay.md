@@ -31,7 +31,7 @@ das informações, e está disponível a partir das seguintes versões:
 > para build de AppServer igual ou superior a **19.3.1.0**
 
 # `IMPORTANTE: SIGAMDI`
-* Para gravar as informações, `NÃO` pode ser utilizado o `SIGAMDI`. 
+* Para gravar as informações, `NÃO` é recomendado utilizar o `SIGAMDI`. 
 * Deve-se chamar o módulo diretamente.
 * O log é feito por thread. O Programa Inicial SIGAADV e o Programa Inicial que chama diretamente os módulos (SIGACOM por exemplo) abre apenas uma thread, sem abas. Já o SIGAMDI abre uma thread por aba aberta. Desta forma, o log valerá apenas para a aba aberta em que for iniciado.
 
