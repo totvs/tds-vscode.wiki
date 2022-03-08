@@ -32,7 +32,7 @@ das informações, e está disponível a partir das seguintes versões:
 
 # `IMPORTANTE: SIGAMDI`
 * Para gravar as informações, `NÃO` é recomendado utilizar o `SIGAMDI`. 
-* Deve-se chamar o módulo diretamente.
+* Deve-se chamar o módulo diretamente ou usar o SIGAADV.
 * O log é feito por thread. O Programa Inicial SIGAADV e o Programa Inicial que chama diretamente os módulos (SIGACOM por exemplo) abre apenas uma thread, sem abas. Já o SIGAMDI abre uma thread por aba aberta. Desta forma, o log valerá apenas para a aba aberta em que for iniciado.
 
 # Obtendo os dados para investigação
