@@ -118,6 +118,8 @@ Essa opção não aparece na tela, mas é possível adicioná-la diretamente no 
 Ao colocar o valor como true ("forceImport": true) sempre que essa configuração for lançada, será feito uma nova importação.
 Atenção para isso pois caso o arquivo do TDS Replay seja muito grande, irá ocupar bastante espaço de armazenamento.
 
+> **Atenção:** Por padrão, caso ele já tenha sido importado, a mesma base será usada mesmo que o arquivo do TDS Replay seja movido ou renomeado. A reimportação automática acontecerá quando uma importação já tenha sido feita, mas a base não exista no caminho original. A opção "forceImport": true é útil para casos onde o próprio usuário julgar necessário uma nova importação.
+
 Pressione `Save ou Save/Close`, adicionando o executor arquivo arquivo `launch.json` e habilitando seu uso.
 
  ![TDSReplay Executor Json](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/LauncherJson.PNG)
