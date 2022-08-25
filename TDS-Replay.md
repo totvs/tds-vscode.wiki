@@ -113,6 +113,11 @@ Essa opção permite filtrar o fontes que **deseja ignorar** durante a investiga
 * **`Ignore sources not found in workspace (debugging)`**: 
 Essa opção vai omitir da **Linha do Tempo** os fontes que não estiverem disponíveis para investigação.
 
+* **`forceImport`**: 
+Essa opção não aparece na tela, mas é possível adicioná-la diretamente no arquivo launch.json na configuração de execução. 
+Ao colocar o valor como true ("forceImport": true) sempre que essa configuração for lançada, será feito uma nova importação.
+Atenção para isso pois caso o arquivo do TDS Replay seja muito grande, irá ocupar bastante espaço de armazenamento.
+
 Pressione `Save ou Save/Close`, adicionando o executor arquivo arquivo `launch.json` e habilitando seu uso.
 
  ![TDSReplay Executor Json](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/LauncherJson.PNG)
