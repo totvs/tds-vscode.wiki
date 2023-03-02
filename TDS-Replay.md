@@ -113,6 +113,10 @@ Essa opção permite filtrar o fontes que **deseja ignorar** durante a investiga
 * **`Ignore sources not found in workspace (debugging)`**: 
 Essa opção vai omitir da **Linha do Tempo** os fontes que não estiverem disponíveis para investigação.
 
+* **`Import only the sources information`**:
+Ao marcar essa opção, será importado apenas as informações dos fontes recuperadas do RPO (Até o momento: nome e data de compilação).
+Note que ao marcar essa opção não será possível configurar os campos: **Include Sources**, **Exclude Sources** e **Ignore sources not found in workspace** pois por padrao será importado todos os fontes disonivel no arquivo do TDS Replay informado.
+
 * **`forceImport`**: 
 Essa opção não aparece na tela, mas é possível adicioná-la diretamente no arquivo launch.json na configuração de execução. 
 Ao colocar o valor como true ("forceImport": true) sempre que essa configuração for lançada, será feito uma nova importação.
