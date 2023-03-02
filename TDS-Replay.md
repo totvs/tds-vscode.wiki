@@ -116,6 +116,7 @@ Essa opção vai omitir da **Linha do Tempo** os fontes que não estiverem dispo
 * **`Import only the sources information`**:
 Ao marcar essa opção, será importado apenas as informações dos fontes recuperadas do RPO (Até o momento: nome e data de compilação).
 Note que ao marcar essa opção não será possível configurar os campos: **Include Sources**, **Exclude Sources** e **Ignore sources not found in workspace** pois por padrao será importado todos os fontes disonivel no arquivo do TDS Replay informado.
+> No arquivo launch.json será criado a entrada: "importOnlySourcesInfo": true, que pode ser alterado, removido ou adicionado manualmente em qualquer entrada do executor com id **totvs_tdsreplay_debug**
 
 * **`forceImport`**: 
 Essa opção não aparece na tela, mas é possível adicioná-la diretamente no arquivo launch.json na configuração de execução. 
