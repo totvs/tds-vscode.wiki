@@ -81,7 +81,7 @@ acesse:
 
 ## Configurando o Executor
 
-Para criar um executor do TDSReplay, pressione (**ctrl + p** no Windows / Linux ou **command+p** no Mac), e selecione a opção **`TDSReplay: Configure Launchers`**.
+Para criar um executor do TDSReplay, pressione (**ctrl + shift + p** no Windows / Linux ou **command+p** no Mac), e selecione a opção **`TDSReplay: Configure Launchers`**.
 
 > **Atenção:** Os executores do TDSReplay e do depurador convencional **não são compatíveis**.
 
