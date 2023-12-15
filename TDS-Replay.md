@@ -176,7 +176,7 @@ A visão `Debug Console` também permite visualizar a tabela inteira, porém é 
 
 Também é possível visualizar o conteúdo de um campo usando a visão `Expressions` ou a visão `Debug Console`. Para isso deve-se usar o formato: `TABELA->CAMPO`
 
-## Filtro de fontes na Linha do Tempo
+## Filtro de fontes na Linha do Tempo (a partir da versão 2.0.1)
 
 É possível selecionar quais fontes serão apresentados na Linha de Tempo acionando-se a ação `Sources`, que encontra-se no rodapé da visão.
 
