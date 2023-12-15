@@ -4,7 +4,7 @@
 
 [![Vídeo Aula](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/VideoTDSReplay.PNG)](https://www.youtube.com/watch?v=iU2UOtQ6GGI "TDS Replay 2.0")
 
-O TDSReplay é uma ferramenta investigativa que permite tirar uma foto do
+O **TDSReplay** é uma ferramenta investigativa que permite tirar uma foto do
 **ERP TOTVS** no momento exato de uma ocorrência, seja um erro de
 processamento ou execução, ou mesmo uma falha crítica que interrompa a
 execução do sistema.
@@ -153,6 +153,7 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
  ![Ingore Source Not Found unchecked](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/tdsreplay/TimeLineView-IgnoreSourceNotFoundUnchecked.PNG)
 
+
  ## Variáveis
 
  Da mesma forma que a depuração convencional, os valores das variaveis são exibidos nos painéis **Variables** e **Watches**.
@@ -167,10 +168,29 @@ O VSCode irá apresentar uma notificação com o progresso, e também, na visão
 
 ## Tabelas
 
-As tabelas são apresentadas como um escopo de variáveis e podem ser acessadas como um array ou objeto.
+As tabelas são apresentadas como um escopo de variáveis e podem ser acessadas como um _array _ou objeto.
 
 É possível visualizar o conteúdo da tabela na visão `Expressions` apenas informando o nome dela.
 
 A visão `Debug Console` também permite visualizar a tabela inteira, porém é preciso usar o comando: `table:NOME_DA_TABELA`
 
 Também é possível visualizar o conteúdo de um campo usando a visão `Expressions` ou a visão `Debug Console`. Para isso deve-se usar o formato: `TABELA->CAMPO`
+
+## Filtro de fontes na Linha do Tempo
+
+É possível selecionar quais fontes serão apresentados na Linha de Tempo acionando-se a ação `Sources`, que encontra-se no rodapé da visão.
+
+![image](https://github.com/totvs/tds-vscode/assets/114854608/6aa772e2-4dc5-4731-92b1-919ce981ddc6)
+
+No diálogo apresentado, selecione os fontes que deseja ver na Linha do Tempo e confirme (`Apply`).
+A ação `Reset`, cancela as seleções efetuadas, deixando o padrão de seleção que são todos os fontes.
+A ação `Cancel`, fecha o diálogo sem aplicar as seleções no filtro.
+
+![image](https://github.com/totvs/tds-vscode/assets/114854608/0474446b-6448-4eb1-98f3-caf847f28dd2)
+
+Somente os eventos dos fontes serão apresentados e com destaque visual indicando que esta sendo aplicado um filtro.
+
+![image](https://github.com/totvs/tds-vscode/assets/114854608/517b3845-0f58-46b5-851a-7f6d236e1ac9)
+
+Pode-se repetir a operação sempre que necessários, adicionando ou retirando novos fontes.
+
