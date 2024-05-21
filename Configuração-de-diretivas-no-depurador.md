@@ -6,7 +6,7 @@
         "program": "${command:AskForProgramName}",
         "programArguments": "${command:AskForProgramArguments}",
         "cwb": "${workspaceFolder}",
-        "smartclientUrl": "<http://localhost:8080>"
+        "smartclientUrl": "https://localhost:50230/webapp/"
     }
 
 Em uma definição de um executor de depuração, você pode utilizar diretivas que agilizam o seu dia a dia. O **TDS-vscode**, implementa as diretivas:
