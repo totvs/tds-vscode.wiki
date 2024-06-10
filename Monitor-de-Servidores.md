@@ -2,9 +2,9 @@
 
 Após conectado a um servidor, acione o ícone de monitoramento existente no título da visão de servidores.
 
-![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/monitor%20server.png)
+![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/monitor%20server.png)
 
-![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/gifs/monitor%20server%202.png)
+![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/monitor%20server%202.png)
 
 Na visão de `Monitor` há uma barra de ferramentas no topo desta, com as seguintes ações:
 
