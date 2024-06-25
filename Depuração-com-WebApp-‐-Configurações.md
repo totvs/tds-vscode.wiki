@@ -24,7 +24,7 @@ Arquivo **launch.json:**
         "program": "${command:AskForProgramName}",
         "programArguments": "${command:AskForProgramArguments}",
         "cwb": "${workspaceFolder}",
-        "smartclientUrl": "https://localhost:50230/webapp/"
+        "smartclientUrl": "https://localhost:50230"
     }
 ```
 
