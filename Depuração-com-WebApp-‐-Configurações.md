@@ -1,4 +1,22 @@
+Para configurar uma execução em modo de depuração você pode editar o arquivo **launch.json** manualmente ou usar o assistente de configuração.
 
+Usando o assistente do VsCode:
+ - Abra a lista de assistentes do VsCode com Ctrl + Shift + P
+ - Selecione a opção: **"Debug: Add Configuration"**
+<img width="345" alt="image" src="https://github.com/totvs/tds-vscode/assets/10711513/41dd070f-9ed5-424f-8ae0-f664a29dabde">
+
+ - Na lista de opções, selecione: **"TOTVS Language Debug via Web App"**
+
+<img width="345" alt="image" src="https://github.com/totvs/tds-vscode/assets/10711513/f2842c0b-3f76-4564-9e26-867873cd3b4c">
+
+***
+
+
+Para adicionar **manualmente**, basta copiar o trecho abaixo e colar no arquivo launch.json 
+> Não esqueça de informar corretamente o valor da chave "smartClientUrl" do seu ambiente
+
+Arquivo **launch.json:**
+```
     {
         "type": "totvs_language_web_debug",
         "request": "launch",
@@ -8,6 +26,26 @@
         "cwb": "${workspaceFolder}",
         "smartclientUrl": "https://localhost:50230/webapp/"
     }
+```
+
+
+***
+
+### IMPORTANTE: 
+Configure também, no arquivo **settings.json** o caminho do executável do navegador, conforme o exemplo abaixo:
+
+Arquivo **settings.json:**
+```
+{
+    ...
+    "totvsLanguageServer.web.navigator": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    ...
+}
+```
+
+
+***
+
 
 Em uma definição de um executor de depuração, você pode utilizar diretivas que agilizam o seu dia a dia. O **TDS-vscode**, implementa as diretivas:
 
