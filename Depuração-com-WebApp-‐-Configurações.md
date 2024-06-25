@@ -31,7 +31,7 @@ Arquivo **launch.json:**
 
 ***
 
-### IMPORTANTE: 
+IMPORTANTE: 
 Configure também, no arquivo **settings.json** o caminho do executável do navegador, conforme o exemplo abaixo:
 
 Arquivo **settings.json:**
