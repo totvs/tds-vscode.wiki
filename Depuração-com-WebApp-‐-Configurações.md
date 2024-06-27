@@ -20,18 +20,18 @@ Para adicionar **manualmente**, basta copiar o trecho abaixo e colar no arquivo 
 **ATENÇÃO**: A URL pode ser informada de 2 formas:
 
 1. < Endereço >:< Porta Do WebApp > (Porta configurada na seção [WEBAPP] no arquivo appserver.ini). Ex:
-- No **appserver.ini**:
+- No appserver.ini:
 [WEBAPP]
 port=8089
-- No **launch.json** :
+- No launch.json :
 "smartclientUrl":"https://localhost:8089"
 
 2. < Endereço >:< Porta Multiprotocolo >/webapp/. (Atenção na **barra** após o "webapp") Ex:
-- No **appserver.ini** : 
+- No appserver.ini : 
 [TCP]
 TYPE=TCPIP
 Port=5556
-- No **launch.json** :
+- No launch.json :
 "smartclientUrl":"https://localhost:5556/webapp/"
 ```
 
