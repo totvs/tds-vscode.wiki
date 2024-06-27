@@ -17,14 +17,14 @@ Usando o **assistente ** do VsCode:
 Para adicionar **manualmente**, basta copiar o trecho abaixo e colar no arquivo launch.json 
 > Não esqueça de informar corretamente o valor da chave "smartClientUrl" do seu ambiente
 **ATENÇÃO**: A URL deve ser informada de 2 formas:
-1. <Endereço>:<Porta Do WebApp> (Porta configurada na seção [WEBAPP] no arquivo appserver.ini). Ex:
+1. < Endereço >:< Porta Do WebApp > (Porta configurada na seção [WEBAPP] no arquivo appserver.ini). Ex:
 - No appserver.ini:
 [WEBAPP]
 port=8089
 - No launch.json:
 "smartclientUrl":"https://localhost:8089"
 
-2. <Endereço>:<Porta Multiprotocolo>/webapp/. (Atenção na **barra** apos o "webapp") Ex:
+2. < Endereço >:< Porta Multiprotocolo >/webapp/. (Atenção na **barra** após o "webapp") Ex:
 - No appserver.ini: 
 [TCP]
 TYPE=TCPIP
@@ -41,7 +41,7 @@ Arquivo **launch.json:**
         "program": "${command:AskForProgramName}",
         "programArguments": "${command:AskForProgramArguments}",
         "cwb": "${workspaceFolder}",
-        "smartclientUrl": "https://localhost:50230"
+        "smartclientUrl": "https://localhost:8089"
     }
 ```
 
