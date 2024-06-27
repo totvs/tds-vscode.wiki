@@ -1,6 +1,8 @@
 Para configurar uma execução em modo de depuração você pode editar o arquivo **launch.json** manualmente ou usar o assistente de configuração.
 
-Usando o assistente do VsCode:
+***
+
+Usando o **assistente ** do VsCode:
  - Abra a lista de assistentes do VsCode com Ctrl + Shift + P
  - Selecione a opção: **"Debug: Add Configuration"**
 <img width="345" alt="image" src="https://github.com/totvs/tds-vscode/assets/10711513/41dd070f-9ed5-424f-8ae0-f664a29dabde">
@@ -14,6 +16,21 @@ Usando o assistente do VsCode:
 
 Para adicionar **manualmente**, basta copiar o trecho abaixo e colar no arquivo launch.json 
 > Não esqueça de informar corretamente o valor da chave "smartClientUrl" do seu ambiente
+**ATENÇÃO**: A URL deve ser informada de 2 formas:
+1. <Endereço>:<Porta Do WebApp> (Porta configurada na seção [WEBAPP] no arquivo appserver.ini). Ex:
+- No appserver.ini:
+[WEBAPP]
+port=8089
+- No launch.json:
+"smartclientUrl":"https://localhost:8089"
+
+2. <Endereço>:<Porta Multiprotocolo>/webapp/. (Atenção na **barra** apos o "webapp") Ex:
+- No appserver.ini: 
+[TCP]
+TYPE=TCPIP
+Port=5556
+- No launch.json:
+"smartclientUrl":"https://localhost:5556/webapp/"
 
 Arquivo **launch.json:**
 ```
