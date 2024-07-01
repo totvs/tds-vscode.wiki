@@ -17,22 +17,28 @@ Usando o **assistente ** do VsCode:
 Para adicionar **manualmente**, basta copiar o trecho abaixo e colar no arquivo launch.json 
 > Não esqueça de informar corretamente o valor da chave "smartClientUrl" do seu ambiente
 ```
-**ATENÇÃO**: A URL pode ser informada de 2 formas:
+**ATENÇÃO**: A URL pode ser informada de 2 formas (Qualquer uma das duas funcionam, fica a seu critério qual das duas formas usar):
 
-1. < Endereço >:< Porta Do WebApp > (Porta configurada na seção [WEBAPP] no arquivo appserver.ini). Ex:
-- No appserver.ini:
-[WEBAPP]
-port=8089
-- No launch.json :
-"smartclientUrl":"https://localhost:8089"
+1. Usando a porta do próprio WebApp:
+Configurar da forma: < Endereço >:< Porta Do WebApp > (Porta configurada na seção [WEBAPP] no arquivo appserver.ini).
+Ex:
+- Configuração da porta WebApp no appserver.ini:
+     [WEBAPP]
+     port=8089
 
-2. < Endereço >:< Porta Multiprotocolo >/webapp/. (Atenção na **barra** após o "webapp") Ex:
-- No appserver.ini : 
-[TCP]
-TYPE=TCPIP
-Port=5556
+- No launch.json, deve-se apontar para a mesma porta :
+      "smartclientUrl":"https://localhost:8089"
+
+2. Usando a porta Multiprotocolo:
+< Endereço >:< Porta Multiprotocolo >/webapp/. (Atenção na barra (/) após o "webapp")
+Ex:
+- Configuração da porta Multiprotocolo no appserver.ini : 
+     [TCP]
+     TYPE=TCPIP
+     Port=5556
+
 - No launch.json :
-"smartclientUrl":"https://localhost:5556/webapp/"
+     "smartclientUrl":"https://localhost:5556/webapp/"
 ```
 
 Arquivo **launch.json:**
