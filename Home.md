@@ -1,458 +1,134 @@
-# TOTVS Developer Studio Code
+# TOTVS Developer Studio para VSCode
 
-[![Build Status](https://travis-ci.org/totvs/tds-vscode.svg?branch=master)](https://travis-ci.org/totvs/tds-vscode)
+<!--[![GitHub stars](https://img.shields.io/github/stars/totvs/tds-vscode?style=plastic)](https://github.com/totvs/tds-vscode/stargazers)
+![GitHub top language](https://img.shields.io/github/languages/top/totvs/tds-vscode)
+![GitHub Workflow Status](https://img.shields.io/github/workflow/status/totvs/tds-vscode/Deploy%20Extension)
+![GitHub last commit](https://img.shields.io/github/last-commit/totvs/tds-vscode)
+-->
+<!-- prettier-ignore-start -->
+[![GitHub license](https://img.shields.io/github/license/totvs/tds-vscode?style=plastic)](https://github.com/totvs/tds-vscode/blob/master/LICENSE)
+![Version](https://img.shields.io/visual-studio-marketplace/v/TOTVS.tds-vscode)
+![Installs](https://img.shields.io/visual-studio-marketplace/i/TOTVS.tds-vscode)
+![Downloads](https://img.shields.io/visual-studio-marketplace/d/TOTVS.tds-vscode)
+![Rating](https://img.shields.io/visual-studio-marketplace/stars/TOTVS.tds-vscode)
+[![GitHub issues](https://img.shields.io/github/issues/totvs/tds-vscode?style=plastic)](https://github.com/totvs/tds-vscode/issues)
+[![GitHub forks](https://img.shields.io/github/forks/totvs/tds-vscode?style=plastic)](https://github.com/totvs/tds-vscode/network)
+![Visual Studio Marketplace Last Updated](https://img.shields.io/visual-studio-marketplace/last-updated/TOTVS.tds-vscode)
+<!-- markdownlint-disable -->
 
-O plugin do TOTVS Developer Studio Code disponibiliza uma suíte de desenvolvimento para o ecossistema Protheus.
-Ele utiliza os protocolos de comunicação LSP (Language Server Protocol) e DAP (Debug Adapter Protocol), ambos amplamente utilizados e extensíveis à outras IDEs de mercado, como Atom, Visual Studio, Eclipse, Eclipse Theia, Vim e Emacs.
+A extensão do **TOTVS Developer Studio for VS Code (TDS-VSCode)** disponibiliza uma suíte de desenvolvimento para o ecossistema **Protheus/Logix**.
 
-> [Lista de IDEs com suporte ao LSP](https://microsoft.github.io/language-server-protocol/implementors/tools).
-[Lista de IDEs com suporte ao DAP](https://microsoft.github.io/debug-adapter-protocol/implementors/tools).
+Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP (_Debug Adapter Protocol_), ambos amplamente utilizados e extensíveis à outras _IDEs_ de mercado, como Atom, Visual Studio, Eclipse, Eclipse Theia, Vim e Emacs.
+
+> - A extensão **TDS-VSCode** somente é suportada por S.O. de 64 bits.
+> - Lista de IDEs com suporte ao [LSP](https://microsoft.github.io/language-server-protocol/implementors/tools) e ao [DAP](https://microsoft.github.io/debug-adapter-protocol/implementors/tools).
 
 ## Funcionalidades
 
-* Syntax Highlight
-* Comunicação baseada nos protocolos LSP/DAP.
-* Compilação de fontes, pastas e da área de trabalho.
-* Depuração de fontes (Local e WebApp).
-* Geração de Patch.
-* Aplicação de Patch.
-* Deleção de fontes do RPO.
-* Desfragmentação do RPO.
-* Inspetor de objetos do RPO.
-* Inspetor de funções do RPO.
-* Geração de WS Protheus.
-* Monitoramento de servidores Protheus.
+- Sintaxe destacada
+- Comunicação baseada nos protocolos LSP/DAP
+- Gerenciamento de [Servidores](./servers.md)
+- [Console](./basic-interface.md#console-de-saída-totvs) informativo e notificações
+- [Linter](./linter.md) para análise de código estático
+- [Edição](./edition.md), [Formatação](./commands/formatting.md) e [Navegação](./dss/dss.md) de arquivos fontes suportados pelo **Protheus**.
 
-## Conheça mais em
+---
 
->[TOTVS - Extensão de desenvolvimento para VSCode (TEC) - Parte 1](https://www.youtube.com/watch?v=MwIu01Ztfvg)<br/>
->[TOTVS - Extensão de desenvolvimento para VSCode (TEC) - Parte 2](https://www.youtube.com/watch?v=Cz4N0XWCXHY)<br/>
->[TOTVS - TDS-VSCode - Desenvolvimento colaborativo](https://www.youtube.com/watch?v=IGWh5ejxhHU)<br/>
+- [Compilação](docs/compilation.md) de fontes, pastas e da área de trabalho
+- [Depuração](docs/debugger.md) e execução (Local e _WebApp_)
+- [TDS Replay](https://github.com/totvs/tds-vscode/wiki/TDS-Replay) - Depuração de execução pré-gravada.
+- [Geração](docs/build-patch.md) e [aplicação](docs/apply-patch.md) de pacotes de atualizações (_patches_)
+- [Manutenção](docs/rpo.md) e [Inspeção](docs/rpo-inspector.md) do _RPO_
+- [Geração de cliente de serviço web](docs/ws-client-generation.md) (_Web Service_)
+- [Monitoramento](docs/monitor.md) de servidores
+- [RPO Seguro](docs/rpo.md#Token_de_RPO)
+- [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando. Da mesma forma que o **Eclipse**, essa extensão do VSCode possui uma ferramenta de compilação em linha de comando.
 
-## Configurações Gerais
+## Como Instalar a Extensão
 
-### Console de saída (Output) AdvPL
+Veja [Instalação](./install.md)
 
-* Todas as mensagens emitidas serão exibidas na visão `Output` (Console de saída) e seleção `AdvPL`.
-* Se a visão `Output` não estiver visível ela pode ser ativada através do menu `View | Output` ou do atalho `CTRL + SHIFT + U`.
-* Certifique-se que a opção `AdvPL` esteja selecionada no combo (dropdown) da visão `Output`.
+## Sobre o uso de Chaves e _Tokens_ de Compilação
 
-![Output AdvPL](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Output.gif)
+As chaves de compilação ou _tokens_ de compilação empregados na construção do _Protheus/Logix_ e suas funcionalidades, são de uso restrito dos _desenvolvedores_ de cada módulo.
 
-### Tela de boas vindas
+> [!IMPORTANT]
+> Em caso de mau uso destas chaves ou _tokens_, por qualquer **outra parte**, que não a referida acima, a mesma irá se responsabilizar, direta ou regressivamente, única e exclusivamente, por todos os prejuízos, perdas, danos, indenizações, multas, condenações judiciais, arbitrais e administrativas e quaisquer outras despesas relacionadas ao mau uso, causados tanto à TOTVS quanto a terceiros, eximindo a TOTVS de toda e qualquer responsabilidade.
 
-* A tela da boa vindas permite configurar a localização do SmartClient e dos diretórios de Includes que serão utilizados durante a compilação dos códigos fontes.
-* Esta tela será apresentada na primeira execução do plugin, assim que o primeiro fonte AdvPL for aberto.
-* Localize o `SmartClient.exe` (Windows) ou `smartclient` (Linux e Mac). O binário no MacOS encontra-se em `smartclient.app/Contents/MacOS/smartclient`
-* Localize os diretórios de Includes que necessitar para seus projetos.
-* **Nota** - Arquivos 4GL necessitam dos arquivos .SCH para conseguir compilar corretamente, portanto é necessário incluir um diretório de include que contenha também os arquivos de Schema
-* Pressione o botão `Salvar` para concluir.
+## Interoperabilidade entre Sistemas Operacionais
 
-![Welcome Page](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Welcome.gif)
+Para melhor interoperabilidade do ecossistema **Protheus** (áreas de trabalho, _smartClient_, _appServer_ e demais componentes) entre os sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes, recomenda-se **veementemente** que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em minúsculas.
 
-### Tela de boas vindas no Linux e MacOS
+> Leia [Convenção para nomenclatura de sistema de arquivos (_File System_) em ambiente _Linux_](https://tdn.totvs.com/x/h8BICw).
 
-* Na janela para escolha da pasta/arquivo é necessário mudar o filtro de `Custom Files` para `All Files`.
+## Guia Rápido
 
-![Welcome Page on Linux](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_Linux1.png)
+> O **VS Code** pode apresentar problemas em suas funcionalidades em sistemas operacionais da linha **Windows Server**.
+>
+> Veja os requisitos para uso do **VS Code** em [Requirements](https://code.visualstudio.com/docs/supporting/requirements).
 
-![Welcome Page on MacOS 1](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_MacOS1.png)
-![Welcome Page on MacOS 2](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_MacOS2.png)
-![Welcome Page on MacOS 3](https://raw.githubusercontent.com/totvs/tds-vscode/dev/docs/welcome/Welcome_MacOS3.png)
+### Nunca usei o **VS-Code**
 
-### Cadastro de servidores utilizando o assistente
+Recomendamos a leitura de:
 
-* Clique no icone `"+"` no canto superior direito da visão, ao lado da aba `Servidores`.
-* Preencha as informações de `nome`, `ip` e `porta` do servidor.
-* Clique no botão `Salvar`.
-* Existe o atalho que para abertura do assistente: `CTRL + SHIFT + P` digite `TOTVS: Add Server`.
+> - [User Interface](https://code.visualstudio.com/docs/getstarted/userinterface)
+> - [Multi-root Workspaces](https://code.visualstudio.com/docs/editor/multi-root-workspaces)
+> - [Settings](https://code.visualstudio.com/docs/getstarted/settings)
+> - [Basic Edition](https://code.visualstudio.com/docs/editor/codebasics)
+> - [Marketplace](https://code.visualstudio.com/docs/editor/extension-gallery)
 
-![New server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/AddServer.gif)
+### Já uso o **VS-Code**
 
-### Conexão com servidores
+Ao iniciar o **VS Code** com a extensão **TDS-VSCode** instalada, lhe será apresentada uma tela de boas-vindas com configurações mínimas necessárias. Veja [Boas-Vindas: primeiros passos](./welcome/welcome-first-steps.md).
 
-* Após executar o cadastro de ao menos um servidor.
-* Vá para visão de servidores (Acesso pelo ícone da TOTVS na lateral esquerda do VSCode).
-* Clique com o botão direito e selecione a opção `Connect`.
-* Selecione um `ambiente` da lista de ambientes, se nenhum ambiente estiver cadastrado, informe um ambiente válido.
-* Se necessário informe o `usuário` e `senha` para prosseguir.
-* Aguarde o término da conexão.
+> Caso a tela de boas-vindas não seja apresentada, acesse-a via comando ( `Ctrl` + `Shit` + `P`) e digite `Welcome: Open Walkthrough...`, `Welcome: First steps`.
 
-> A conexão com servidores pode ser efetuada pela seleção do texto `[Selecionar servidor/ambiente]` na barra de ferramentas.
-> Ou pelo atalho `CTRL + SHIFT + P` digite `TOTVS: Select Server`.
-
-![Connect Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/ConnectServer.gif)
-
-### Cadastro de múltiplos ambientes
-
-* Para cadastrar outros ambientes de um servidor, inicie uma nova conexão neste servidor.
-* Os ambientes já cadastrados anteriormente serão exibidos em uma lista.
-* Clique no ícone `"+"` no canto superior direito da lista.
-* Informe o novo `ambiente` e prossiga com a conexão normalmente.
-
-### Monitoramento de servidores
-
-* Após conectado a um servidor, acione o ícone de monitoramento existente no título da visão de servidores.
-
-![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/monitor%20server.png)
-
-![Monitor Server](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/monitor%20server%202.png)
-
-> Detalhes de uso em [Monitor de Servidores](https://github.com/totvs/tds-vscode/wiki/Monitor-de-Servidores).
-
-## Compilação
-
-### Compilando fonte do editor corrente
-
-* Para compilar o fonte do editor corrente acione o atalho `CTRL + F9` ou pelo atalho `CTRL + SHIFT + P` digite `TOTVS: Compile File`.
-A compilação efetuada a partir do editor, sempre irá recompilar o fonte, mantendo assim o mesmo comportamento do TDS-Eclipse.
-
-* Para recompilar o fonte do editor corrente acione o atalho `CTRL + SHIFT + F9` ou pelo atalho `CTRL + SHIFT + P` digite `TOTVS: Recompile File`.
-
-> Ao alterar apenas arquivos externos ao fonte, por exemplo um fonte .CH, é necessário "forçar" a opção recompilar para que as alterações no .CH sejam refletidas no fonte a ser compilado no RPO.
-
-### Compilando todos os fontes abertos
-
-* Para compilar todos os fontes dos editores abertos acione o atalho `CTRL + F10`. Ou pelo atalho `CTRL + SHIFT + P` digite `TOTVS: Compile Open Editors`.
-
-* Para recompilar todos os fontes dos editores abertos acione o atalho `CTRL + SHIFT + F10`.
-
-### Resultado da compilação
-
-* Todas as informações sobre os arquivos compilados serão exibidos na visão `Output` (seleção `AdvPL`).
-
-* Caso queira limpar o console antes da compilação, habilite a opção: `File | Preferences | Settings | Extensions | AdvPL | Clear Console Before Compile`.
-
-* Para analisar o resultado da compilação de múltiplos arquivos, existe a opção de abrir uma tabela com informações de todos os arquivos que foram compilados.
-
-* Para exibir essa tabela, selecione mais de um arquivo, compile e após a compilação será apresentada a pergunta a seguir: Clique em `Yes`.
-
-![ShowCompileResult](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/compile/askCompileResult.PNG)
-
-* A tabela abaixo será exibida, ordenada pela coluna de resultado.
-
-![TableCompileResult](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/compile/CompileResults.PNG)
-
-* Existe nas preferências uma maneira de habilitar e desabilitar a pergunta sobre a abertura da tabela.
-
-* Clique em `File | Preferences | Settings` e digite `totvsLanguageServer.askCompileResult` no campo de pesquisa.
-
-## Configurações de Compilação
-
-### Encoding
-
-Tivemos reportes de problemas de encode abrindo fontes antes salvos no TDS, isso ocorre porque o encode original do VSCode é UTF8 e o do TDS é outro.
-Para garantir a compilação é necessário compatibilizar o encode da seguinte maneira:
- * No estado original o Fonte será mostrado desta maneira:<br/>
- ![Encoding 1](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding1.png)
- * **Antes de editar/salvar qualquer fonte no VS** entre nas configurações do VS `Ctrl + ,`.
- * No campo de busca digite `encode` e selecione `Windows1252`.<br/>
- * Abra o fonte com o novo encode (reforçando que NÃO DEVE tê-lo salvo antes em UTF8)<br/>
- ![Encoding 3](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding3.png)
- * Compile e/ou recompile o fonte e execute-o.<br/>
- ![Encoding 4](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/encoding/encoding4.png)
-
- Na abertura do workspace, perguntamos se o usuário deseja alterar o encoding para o padrão TOTVS e essa configuração é feita automaticamente.
-
-### Compilando Function e Main Function com Chave de compilação
-
-* Este processo está sendo revisto e pode sofrer alterações.
-
-* Para aplicar uma chave de compilação, clique com o botão direito na visão de servidores e selecione a opção `Compile key`.
-* Abrirá um assistente para selecionar a chave que deseja. Todos os arquivos .aut podem ser selecionados.
-* Também é possível abrir o assistente pelo atalho `CTRL + SHIFT + P` digirantando `TOTVS: Compile Key`.
-* Após selecionar a chave, ela será lida e os campos preenchidos com suas informações.
-* Clique sobre o botão de `Validate` para verificar se a chave é válida.
-
-* OBS: A chave só será salva ao clicar no botão `Save` ou `Save/Close` caso a chave seja válida.
-
-## Chave de compilação
-
-* A partir de 17/05/2019 todas as chaves devem ser regeradas utilizando o ID exibido no nosso plugin do VSCode. Isse se faz necessário para suporte de Linux e MAC.
-
-* Suporte de chave de compilação em Linux e MAC a partir de 17/05/2019.
-
-![Compile Key](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/CompileKey.gif)
-
-### Configuração de Include
-
-* Na visão de servidores, clique com o menu de contexto e selecione a opção `Include`.
-* Também é possível configurar pelo assistente: `CTRL + SHIFT + P` digite `TOTVS: Include`.
-
-* As configurações de include ficam no arquivo `%USERHOME%/.totvsls/servers.json`. Abra esse arquivo.
-* Já existe por padrão o diretório `"C:/totvs/includes"`.
-* Para adicionar uma nova configuração de include separe por vírgula ou substitua o path existente.
-  Ex:`"includes": ["C:/totvs/includes1","C:/totvs/includes2", "C:/totvs/includes3"]`.
-* **Nota** - Arquivos 4GL necessitam dos arquivos .SCH para conseguir compilar corretamente, portanto é necessário incluir um diretório de include que contenha também os arquivos de Schema
-
-![Configure Include](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Include.gif)
-
-### Arquivos do pré compilador
-
-* Para manter os arquivos gerados pelo pré-compilador, habilite a opção nas preferencias em: `File | Preferences | Settings | Extensions | AdvPL | Leave PPO File`.
-* Caso queira um log completo das operações efetuadas pelo pré-compilador, habilite a opção: `File | Preferences | Settings | Extensions | AdvPL | Show Pre Compiler`.
-
-## Configurações de Debug
-
-### Criando manualmente uma configuração de debug
-
-* O arquivo `launch.json` será criado automaticamente através da Tela de Boas Vindas.
-* Caso haja problemas com este arquivo você pode criá-lo manualmente através dos seguintes passos:
-
-  * Selecione a seção `Debug` no painel esquerdo do VSCode.
-  * Selecione na parte superior desta tela a opção `Add Configuration...`.
-  * Comece a digitar `TOTVS` e selecione o tipo desejado
-    * Tipo: _totvs_language_debug_, usa o SmartClient Desktop.
-      Preencha o arquivo `launch.json` de acordo com seu ambiente e necessidas, como no exemplo abaixo.
-
->``{``
-"type": "totvs_language_debug",
-"request": "launch",
-"name": "Totvs Language Debug",
-"program": "${command:AskForProgramName}",
-"cwb": "${workspaceFolder}",
-"smartclientBin": "/home/mansano/_c/totvs12/bin/smartclient/smartclient",
-"isMultiSession": true,
-"enableTableSync": true
-``}``
-
-    * Tipo: _totvs_language_web_debug_, usa o SmartClient Html.
-      Preencha o arquivo `launch.json` de acordo com seu ambiente e necessidas, como no exemplo abaixo..
-
->``{``
-"type": "totvs_language_web_debug",
-"request": "launch",
-"name": "Totvs Language Debug",
-"program": "${command:AskForProgramName}",
-"cwb": "${workspaceFolder}",
-"smartclientUrl": "<http://localhost:8080>",
-"isMultiSession": true,
-"enableTableSync": true
-``}``
-
-*Nota:* Abra o arquivo `settings.json` e informe a chave "", com o caminho completo do seu navegador web.
->``{``
-"totvsLanguageServer.welcomePage": false,
-"totvsLanguageServer.web.navigator": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
-``}``
-
-Veja detalhes sobre como usar as diretivas [${command:}](https://link) e [passagem de parâmetros](https:link).
-
-### Criando uma configuração de debug com assistente
-
-* Para abrir o assistente de nova configuração de debug, pressione o atalho `CTRL + SHIFT + P` e digite `TOTVS: Configure Launchers`.
-* Será aberto um assistente de configuração de launcher que permite criar uma nova configuração ou editar uma configuração já existente.
-* Preencha as informações e clique em `Save`.
-
-![New Launcher](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/CreateLauncher.gif)
-
-### Iniciando um debug
-
-* Caso necessário, verifique se os dados do arquivo `launch.json` estão corretos.
-* Conecte-se a um servidor previamente cadastrado.
-* Pressione o atalho `F5` para iniciar o debug.
-* Caso necessário abrir o `launch.json` novamente, Selecione a seção `Debug` no painel esquerdo do VSCode
-* E por fim no ícone de configuração na parte superior `Open launch.json`, representado pelo icone de uma `engrenagem`.
-* Será exibido um campo para digitação do fonte que deseja depurar, ex: `u_teste`.
-* Pressione `Enter` para iniciar a depuração.
-
-![Start Debug](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/StartDebug.gif)
-
-### Usando Debug Console
-
-* É possível verificar os valores de variáveis, conteúdo de tabelas e executar métodos durante o debug com o Debug Console.
-* Coloque um breakpoint em um ponto necessário de seu fonte.
-* Quando a depuração "parar" ao breakpoint, abra a visão `Debug Console` na parte inferior da tela.
-* Digite uma operação ou variável AdvPL disponivel em seu ambiente de depuração.
-* Para verificar o conteúdo de uma tabela aberta, digite o seguinte comando: table:nome_da_tabela (ex.: table:SM0)
-* Analise os dados retornados de acordo com sua necessidade.
-
-Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wiki/Debug-Console:-configura%C3%A7%C3%A3o-visual), você tem detalhes de como customizar o visual desta visão.
-
-![Debug Console](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/DebugConsole.gif)
-
-### Sincronismo de tabelas durante o debug
-
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-ShowingTables.gif)
-
-* O sincronismo de tabelas pode ser alterado por configuração de "launcher" pelo parâmetro: enableTableSync
-* Ele vem habilitado por padrão em uma nova configuração de execução.
-
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-EnableTableSyncProperty.gif)
-
-* É possível alterar essa opção durante uma depuração pelo comando: "TOTVS: Toggle table sync". Note que ao usuar esse comando, o parâmetro do launcher é alterado, portanto a próxima depuração irá utilizar essa definição. Ou seja, caso tenha sido desabilitado, a próxima depuração iniciará com o sincronismo de tabelas desabilitado também.
-
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-CommandToggleTableSync.gif)
-
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-CommandToggleChangingProperty.gif)
-
-* É possível visualizar o conteúdo de uma tabela aberta usando a visão "Debug Console". Para isso digite o seguinte comando na visão: table:nome_da_tabela (ex.: table:SM0)
-
-![Debug Table Sync](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/TableSync-DebugCommands.gif)
-
-### Debug no MacOS
-
-* Para iniciar o debug usando MacOS é necessário usar um SmartClient com versão igual ou superior a 17.3.0.9. Caso possua uma versão inferior será necessário ativar a chave "enableMultiThread" no arquivo `launch.json` como no exemplo abaixo:
-
-```json
-{
-  "configurations": [
-    {
-      "enableMultiThread": true
-    }
-  ]
-}
-```
-
-## Patch
-
-### Gerando um Patch (From RPO) utilizando o assistente.
-
-* Para gerar um patch conecte-se ao servidor.
-
-* Selecione com o botão direito do mouse o servidor conectado.
-* Selecione a opção `Patch Generation (From RPO)`.
-* Existe um atalho para a abertura da página: `CTRL + SHIFT + P ` digite `TOTVS` e selecione a opção `TOTVS: Patch Generation (From RPO)`.
-
-* Aguarde a carga dos arquivos do inspetor de objetos.
-* Selecione os arquivos que desejar para o patch utilizando o campo de `Filtro`.
-* Para digitar o filtro simplesmente saia do campo ou pressione `Enter`.
-* Selecione agora os arquivos na lista da esquerda e mova os desejados para lista da direita utilizando o botão `">>"`.
-* Repita o processo até que tenha selecionado todos os arquivos necessários.
-* Selecione agora o `diretório` onde deseja salvar o Patch.
-* Escolha o `nome do arquivo` de Patch desejado. (Quando não informado, o patch será gerado com o nome do RPO).
-* Efetue e geração do Patch pressionando o botão `Gerar`.
-
-![Patch Generate](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/GeneratePatchWizard.gif)
-
-### Gerando um Patch (From Folder) utilizando o menu de contexto
-
-* Para gerar um patch conecte-se ao servidor.
-* Clique com o botão direito em cima da pasta de contém os fontes que farão parte do patch.
-* Selecione a opção `Patch Generation (From Folder)`.
-* Abrirá uma janela para selecionar onde deseja que o fonte seja salvo. Selecione um pasta.
-* Uma janela será aberta para coletar o nome do patch que será gerado. (Quando não informado, o patch será gerado com o nome do RPO).
-* Após as confirmações o patch será gerado no caminho desejado.
-
-![Patch Generate Folder](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/GeneratePatchWizardFromFolder.gif)
-
-### Aplicando Patch utilizando o assistente
-
-* Para aplicar um patch conecte-se ao servidor.
-
-* Selecione com o botão direito do mouse o servidor.
-* Selecione a opção `Patch Apply`.
-* Existe um atalho para a abertura da página: `CTRL + SHIFT + P ` digite `TOTVS` e selecione a opção `TOTVS: Patch Apply`.
-
-* Os campos de servidores são preenchidas automaticamente com as informações do servidor conectado.
-* No campo `Patch File` selecione o patch que deseja aplicar.
-* Confirme a aplicação.
-
-![Patch Apply](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/patch/open-wizard.gif)
-
-### Aplicando Patch utilizando o menu de contexto
-
-* Para aplicar um patch conecte-se ao servidor.
-
-* Selecione o patch com o botão direito do mouse.
-* Selecione a opção `Patch Apply from file`.
-* Confirme a aplicação e o patch será aplicado.
-
-![Patch Apply from File](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/patch/apply-from-file.gif)
-
-## RPO
-
-### Desfragmentação de RPO
-
-* Para desfragmentar um RPO conecte-se ao servidor.
-* Selecione o servidor com o menu de contexto e seleciona a opção `Defrag RPO`.
-* Também é possível selecionar a opção pelo atalho `CTRL + SHIFT + P` digitando `TOTVS: Defrag RPO`.
-
-* As mensagens de inicio e fim da desfragmentação serão exibidos no canto inferior direito.
-
-![Defrag RPO](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/DefragRPO.gif)
-
-### Deletar recursos do RPO
-
-* Para deletar algum recurso do RPO, conecte-se ao servidor.
-* Com o menu de contexto em cima do arquivo que deseja excluir, selecione a opção `Delete File/Resource from RPO`.
-* Confirme a exclusão.
-* A confirmação da exclusão será exibida no console e em mensagens no canto inferior esquerdo.
-
-![Delete File RPO](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/DeleteFromRPO.gif)
-
-### Inspetor de Objetos do RPO
-
-* Para visualizar os arquivos que fazem parte do RPO, conecte-se ao servidor.
-* Com o menu de contexto em cima do servidor, selecione a opção `Objects inspector`.
-* Abrirá um assistente com todos os arquivos que fazem parte do RPO, utilize o filtro para encontrar algum arquivo específico.
-* Também é possível abrir o assistente pelo atalho `CTRL + SHIFT + P` digitando `TOTVS: Objects inspector`.
-
-![Objects inspector](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/InspectObject.gif)
-
-### Inspetor de Funções do RPO
-
-* Para visualizar as funções que fazem parte do RPO, conecte-se ao servidor.
-* Com o menu de contexto em cima do servidor, selecione a opção `Functions inspector`.
-* Abrirá um assistente com todos as funções que fazem parte do RPO, utilize o filtro para encontrar alguma função específica.
-* Também é possível abrir o assistente pelo atalho `CTRL + SHIFT + P` digitando `TOTVS: Functions inspector`.
-
-![Functions inspector](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/InspectFunction.gif)
-
-## Geração de Client WS Protheus
-* É possível gerar arquivos ADVPL a partir de clients WSDL.
-* Abra o assistente com o atalho `CTRL + SHIFT + P` e digite `TOTVS: Generate WS Protheus`.
-* Preencha o campo `URL`, selecione um diretório e escreva o nome e extensão do arquivo protheus que será gerado no diretório especificado.
-* Após preencher, uma mensagem de sucesso avisará que tudo foi criado corretamente.
-
-![Generate WS](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/GenerateWS.gif)
+> Veja também:
+> [Interface básica da extensão](./basic-interface.md), antes de iniciar o uso da extensão.
+> * [TOTVS - Extensão de desenvolvimento para VSCode (TEC) - Parte 1](https://www.youtube.com/watch?v=MwIu01Ztfvg)
+> * [TOTVS - Extensão de desenvolvimento para VSCode (TEC) - Parte 2](https://www.youtube.com/watch?v=Cz4N0XWCXHY)
 
 ## Suporte
 
-### Capturador de Logs
+Veja [Suporte](./SUPPORT.md)
 
-* Caso tenha problemas com a ferramenta e deseja suporte da equipe de desenvolvimento do plugin, inicie uma ferramenta de coleta de logs para auxiliar no suporte. Essa ferramenta colhe informações como versões de ferramentas e plugins, sistema operacional, versão do VSCode, configuração de servidores e etc.
+## Desenvolvimento Colaborativo
 
-* Para ativa-la, selecione pelo atalho `CTRL + SHIFT + P` digite `TOTVS: On Logger Capture`. Nesse momento o capturador de log será iniciado.
+Veja [Colaboração](./COLLABORATION.md).
 
-* Reproduza o problema e selecione a opção `CTRL + SHIFT + P` digite `TOTVS: Off Logger Capture` ou na Barra inferior clique sobre o texto `Capturando logs...`. Os capturador será encerrado e um arquivo chamado `tdsSupport.zip` será gerado. Anexe esse arquivo ao chamado.
+## Extensões Recomendadas
 
-![Logger](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Logger.gif)
+Essas extensões são recomendadas para uso com o **TDS-VSCode**, pois adiciona funcionalidades que podem lhe ser bem úteis.
 
-### Desenvolvimento Colaborativo
+Caso você use alguma extensão que acredita ser útil a outros desenvolvedores AdvPL/Logix, favor abrir um [chamado](https://github.com/totvs/tds-vscode/issues) informando detalhes da extensão e porquê acredita ser útil. Iremos analisar e adicionar a essa lista, se for o caso.
 
-* Se deseja contribuir com o desenvolvimento do plugin, acesse [Git Hub TDS-VSCODE](https://github.com/totvs/tds-vscode), faça seu commit que iremos analisar!
-* Veja também nosso vídeo de como contribuir.
+- [Numbered Bookmarks](https://marketplace.visualstudio.com/items?itemName=alefragnani.numbered-boomarks)
 
->[TOTVS - TDS-VSCode - Desenvolvimento colaborativo](https://www.youtube.com/watch?v=IGWh5ejxhHU)<br/>
-
-## Problemas Conhecidos
-
-### Reconexão em Linux.
-
-* Quando conectamos em um servidor, salvamos usuário e senha para o seu determinado ambiente e ao reiniciar o VSCode (ou desconectar e conetar novamente) fazemos a reconexão automática do ultimo servidor selecionado sem precisar informar usuário e senha novamente. Existe um problema com o nosso algoritmo de decriptografia para Linux e não efetua a reconexão (não pede novamente usuário e senha para validação). Para contornar esse problema, clique sobre o ícone de engrenagem na visão de servidores:
-
-![Config](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/errosConhecidos/config.jpg)
-
-* Após abrir a configuração, vá até o final do arquivo e apague a sessão `savedTokens` (toda a parte selecionada, conforme a imagem). A cada conexão essa sessão será criada e para se conectar será necessário apaga-la.
-
-![Ini](https://raw.githubusercontent.com/totvs/tds-vscode/master/imagens/errosConhecidos/ini.jpg)
-
-* Já estamos atuando no problema, não é necessário abertura de chamado para o caso.
-
-## Plugins recomendados
-
-* TDS Monitor for VSCODE.
-
-  Permite monitor servidores protheus.
-
-  <https://marketplace.visualstudio.com/items?itemName=totvs.tds-monitor>
-
-* Numbered Bookmarks.
-
-  Permite uso de bookmarks no estilo Delphi numerados de 1 a 9.
-
-  <https://marketplace.visualstudio.com/items?itemName=alefragnani.numbered-bookmarks>
+  Permite uso de _bookmarks_ no estilo Delphi numerados de 1 a 9.
 
   ![Toggle](https://github.com/alefragnani/vscode-numbered-bookmarks/raw/master/images/numbered-bookmarks-toggle.png)
 
+<!-- - [Protheus.DOC](https://github.com/totvs/tds-vscode)
+
+  Suporte aos recursos e amostras de documentação TOTVS ProtheusDoc para VsCode.
+
+  ![Protheus.DOC](https://github.com/totvs/tds-vscode/raw/master/images/Example3.gif) -->
+
+
+## Extensões Incompatíveis
+
+Essas extensões não devem ser utilizadas junto com o **TDS-VS-Code**, pois podem causar mal funcionamento.
+
+Caso você perceba que alguma outra extensão de terceiros está interferindo no **TDS-VSCode**, favor abrir um [chamado](https://github.com/totvs/tds-vscode/issues) informando detalhes da extensão e o problema causado.
+
+- [4gl Outline Dxc](https://www.vsixhub.com/vsix/14295/)
+- [advpl-vscode](https://github.com/totvs/advpl-vscode)
+- Extensões em geral para Flutter e Dart
+
+## Mantenedor
+
+<table>
+  <tr>
+    <td align="center"><a href="https://twitter.com/TOTVSDevelopers"><img src="https://avatars2.githubusercontent.com/u/20243897?v=4?s=100" width="100px;" alt=""/><br /><sub><b>TOTVS S.A.</b></sub></a><br /><a href="#maintenance-totvs" title="Maintenance">🚧</a> <a href="#plugin-totvs" title="Plugin/utility libraries">🔌</a> <a href="#projectManagement-totvs" title="Project Management">📆</a></td>
+    </tr>
+</table>
