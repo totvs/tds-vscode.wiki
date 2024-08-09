@@ -52,8 +52,8 @@ Chaves específicas para formatação de fontes 4GL.
 
 | Chave                                                  | Uso                                                               |
 | ------------------------------------------------------ | ----------------------------------------------------------------- |
-| keywordsCase <upper \| lower \| ignore>                | Coloca palavras-chaves em maiúsculas ou minúsculas. Padrão: upper |
-| stringStyle <double-quotes \| single-quotes \| ignore> | Usar aspas simples ou duplas em strings. Padrão: ignore           |
+| `keywordsCase <upper \| lower \| ignore>`                | Coloca palavras-chaves em maiúsculas ou minúsculas. Padrão: `upper` |
+| `stringStyle <double-quotes \| single-quotes \| ignore>` | Usar aspas simples ou duplas em strings. Padrão: ignore           |
 
 ### Exemplo com os valores padrão
 
@@ -90,7 +90,9 @@ Chaves específicas para formatação de fontes 4GL.
 }
 ```
 
-# breadcrumbs
+# Trilha (_breadcrumbs_)
+
+Segue o padrão do **VS-Code**. Veja 
 
 # Passagem de _mouse_ (_Show hover_)
 
@@ -118,3 +120,22 @@ Os formatos disponíveis são:
 A opção `off`, atuará somente nos fontes abertos para edição e o **DSS** terá  limitações em suas funcionalidades. A `onMemory`, o _cache_ é mantido em memória, sendo recriado a cada nova sessão de uso do **VS-Code**, com o  **DSS** totalmente funcional, incluindo arquivos não abertos para edição. A opção `onDisk`, persiste o _cache_ em disco, em diversos blocos (arquivos), procurando distribuir o custo de leitura/gravação (I/O) em disco e minimizando eventuais corrupções do _cache_.
 
 > Devido ao escopo de atuação da opção `off` em relação as demais opções, os resultados das ações de navegações e de informação, podem variar para o mesmo fonte e elemento.
+
+
+# Resultado de compilação
+
+- `Sim`, pergunta a cada compilação em lote e abre a tabela de resultados.
+- `Sim, sempre`, abre a tabela de resultados a cada compilação em lote.
+- `Não`, pergunta a cada compilação em lote e não abre a tabela de resultados.
+- `Não, sempre`, não abre a tabela de resultados.
+
+# Compilação 
+
+- `..| Clear Console Before Compile`: limpar o console antes de iniciar o processo
+- `..| Ask Compile Result`: solicita se deseja ver a tabela de resultados da compilação
+- `..| Generate PPO file`: gera o arquivo de pré-processamento (`PPO`)
+- `..| Show pre compiler`: apresenta o um log mais detalhado do processo
+- `..| Enable extension filter`: ativa o filtro para compilar apenas as extensões reconhecidas pelo editor e/ou plataforma **Protheus**
+- `..| Extension Allowed`: lista de extensões permitidas
+- `..| Show console on compile`: força a apresentação do console ao iniciar a compilação
+

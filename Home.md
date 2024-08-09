@@ -31,11 +31,11 @@ Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP
 - [Console](./basic-interface.md#console-de-saída-totvs) informativo e notificações
 - [Linter](./linter.md) para análise de código estático
 - [Edição](./edition.md), [Formatação](./commands/formatting.md) e [Navegação](./dss/dss.md) de arquivos fontes suportados pelo **Protheus**.
+- [Compilação](./compilation.md) de fontes, pastas e da área de trabalho
+- [Depuração](./debugger.md) e execução (Local e _WebApp_)
 
 ---
 
-- [Compilação](docs/compilation.md) de fontes, pastas e da área de trabalho
-- [Depuração](docs/debugger.md) e execução (Local e _WebApp_)
 - [TDS Replay](https://github.com/totvs/tds-vscode/wiki/TDS-Replay) - Depuração de execução pré-gravada.
 - [Geração](docs/build-patch.md) e [aplicação](docs/apply-patch.md) de pacotes de atualizações (_patches_)
 - [Manutenção](docs/rpo.md) e [Inspeção](docs/rpo-inspector.md) do _RPO_

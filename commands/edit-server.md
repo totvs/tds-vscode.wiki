@@ -12,9 +12,9 @@ Permite editar informações de servidores **Protheus** já registrados.
 
 ## Como Renomear Um Servidor
 
-1. Acionar ação `Editar` (ícone semelhante a um lápis)).
-![Editar Servidor](./editr-server.png)
-1. Altera os dados com novos valores.
+1. Acionar ação `Editar` (ícone semelhante a um lápis).
+![Editar Servidor](./edit-server.png)
+1. Alterar os dados com novos valores.
 1. Acionar o botão `Salvar`.
 
 Após salvar a configuração do servidor, o mesmo será validado e estando correto e com a opção `Conectar Imediatamente` ativa, o processo de conexão terá inicio. Veja também [Conectar Servidor](./connect-server.md)

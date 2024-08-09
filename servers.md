@@ -1,22 +1,26 @@
 # Visão `TOTVS: Servers`
 
-Acione o ícone da TOTVS na barra de atividades (a esquerda da tela). Isso lhe dará acesso ao gerenciamento de servidores.
+Permitir gerenciar os servidores com os quais trabalha. Por padrão, a lista de servidores é armazenado na pasta do usuário, sub-pasta `.totvsls`. Os servidores aqui resgistrados ficam disponíveis para todas as áreas de trabalho. 
+
+Você pode definir uma lista de servidores por área de trabalho, ajustando [Local de gravação de servers.json](#local-de-gravação-de-serversjson).
+
+- Visão `TOTVS: Server`,  acione o ícone da TOTVS na barra de atividades, a esquerda da tela.
 
 ## Registro de Servidores
 
-- Acionar o ícone `"+"` no canto superior direito da visão, ao lado da aba `Servidores`.
+- Acionar o ícone semelhante ao sinal de soma, no canto superior direito da visão, ao lado da aba `Servidores`.
 - Preencher as informações solicitadas.
 - Acionar o  botão `Salvar`.
 
-Veja também: [TOTVS: Add Server](./commands/add-server.md)
+Veja também: [TOTVS: Adicionar Servidor](./commands/add-server.md)
 
 ## Conexão com Servidores
 
 - Acionar o menu de contexto no servidor desejado e acionar `Connect` ou o ícone semelhante a dois conectores.
-- Informar `ambiente`, `usuário` (Protheus) e `senha`  para prosseguir.
+- Informar `ambiente`, `usuário (Protheus)` e `senha`  para prosseguir.
 - Aguardar o término da conexão.
 
-Veja também: [TOTVS: Connect Server](./commands/connect-server.md)
+Veja também: [TOTVS: Conectar Servidor](./commands/connect-server.md)
 
 ## Renomear Servidores
 
@@ -24,7 +28,7 @@ Veja também: [TOTVS: Connect Server](./commands/connect-server.md)
 - Informe o novo nome.
 - Confirmar a operação.
 
-Veja também: [TOTVS: Rename Server](./commands/rename-server.md)
+Veja também: [TOTVS: Renomear Servidor](./commands/rename-server.md)
 
 ## Edição de Servidores
 
@@ -32,23 +36,26 @@ Veja também: [TOTVS: Rename Server](./commands/rename-server.md)
 - Preencher as informações solicitadas.
 - Acionar o  botão `Salvar`.
 
-Veja também: [TOTVS: Edit Server](./commands/edit-server.md)
+Veja também: [TOTVS: Editar Servidores](./commands/edit-server.md)
 
 ## Remoção de Servidores
 
 - Acione o menu de contexto no servidor desejado e acionar `Delete` ou o ícone semelhante a uma lata de lixo.
 - Confirmar a ação.
 
-Veja também: [TOTVS: Delete Server](./commands/delete-server.md)
+Veja também: [TOTVS: Remover Servidores](./commands/delete-server.md)
 
 ## Configurações das Definições
 
-As configurações com os registros dos servidores podem ser editados manualmente, desde que com cuidado e *nenhum* servidor conectado/selecionado, via editor de texto. Acionar o ícone semelhante a uma engrenagem.
+As configurações com os registros dos servidores podem ser editados manualmente, desde que com cuidado e *nenhum* servidor conectado/selecionado, via editor de texto. Acionar o ícone semelhante a uma engrenagem, no topo da visão.
 
-> [!ALERT] A edição deve ser efetuada com *nenhum* servidor conectado.
+> [!ALERT] 
+> A edição deve ser efetuada com *nenhum* servidor conectado.
 > Faça um cópia de segurança antes. Modificações erradas podem inviabilizar seu uso ou mesmo da extensão.
 
-## Estrutura do arquivo *servers.json*
+## Estrutura do arquivo `servers.json`
+
+Exemplo de um arquivo `servers.json`.
 
 ```json
 {
@@ -97,25 +104,26 @@ As configurações com os registros dos servidores podem ser editados manualment
 | `authorizationtoken`  | Chave de compilação com as permissões.[^2]                                                  |
 | `configurations`     | Configurações de servidores registrados para uso. |
 | `id`                 | Identificação única, gerada no momento de seu registro.                                 |
-| `type`               | Tipo do servidor, podem ser:                                                            |
-|                       | - *totvs_server_protheus*, para servidores com suporte a Adv/PL. (versão )                        |
-|                       | - *totvs_server_logix*, para servidores com suporte a Adv/PL e 4GL.                     |
-|                       | - *totvs_server_totvstec*, para servidores com suporte a Adv/PL e 4GL, versão iqual ao superior 7.00.210324P (*Harpia*) .                     |
+| `type`               | Tipo do servidor, pode ser:                                                            |
+|                       | - `totvs_server_protheus`, para servidores com suporte a Adv/PL. (versão ).                        
+|                       | - `totvs_server_logix`, para servidores com suporte a Adv/PL e 4GL.                     |
+|                       | - `totvs_server_totvstec`, para servidores com suporte a Adv/PL e 4GL, versão iqual ao superior 7.00.210324P (**Harpia**) .                     |
 | `name`               | Identificação do servidor para humanos.                                                 |
 | `port`               | Porta de conexão.                                                                       |
 | `address`            | Endereço IP ou nome da estação do servidor.                                             |
-| `buildVersion`       | Versão do servidor. Valor obtido automaticamente.                                       |
-| `secure`             | Conexão segura (SSL) ou não. Valor obtido automaticamente.                              |
-| `includes`           | Lista de pastas para busca de arquivos de definição.                                    |
-| ``                   | Se não informada utilizará a lista padrão.                                              |
+| `buildVersion`       | Versão do servidor.[^3] |
+| `secure`             | Conexão segura (SSL) ou não. [^3] |
+| `includes`           | Lista de pastas para busca de arquivos de definição. Se omitido, utilizará a lista padrão.                                              |
 | `environments`       | Ambientes acessados.                                                                    |
 | `username`           | Último usuário utilizado na conexão.                                                    |
 | `environment`        | Último ambiente utilizado na conexão.                                                   |
 | `token`              | Código de acesso para reconexão. Valor obtido automaticamente.                          |
 | `savedTokens`[^1]        | Listas de código de acesso, associados a um servidor e ambientes.                       |
+| `rpoToken`[^1] | Informações sobre *token* de *RPO*. |
 
 [^1]: Não editar.
-[^2]: Recomenda-se a obtenção do *token* via extensão ???????.
+[^2]: Necessário somente para desenvoledores internos. Veja também [Manutenção de RPO](./rpo.md#token-de-rpo).
+[^3]: Valor obtido automaticamente. Se houver problemas de conexão, remova-o para que este seja obtido novamente.
 
 ## Local de gravação de *servers.json*
 
@@ -127,7 +135,7 @@ Por padrão, o arquivo com os registros de servidores é armazenado no arquivo `
 | MacOS |`$HOME/.totvsls/settings.json` |
 | Linux | `$HOME/.totvsls/settings.json` |
 
-Caso deseje ter o registro de servidores por área de trabalho, ative a opção em `File | Preferences | Settings | Extensions | TOTVS | Workspace server config`. Veja também [Configurações](settings.md).
+Caso deseje ter o registro de servidores por área de trabalho, ajustar [`totvsLanguageServer.workspaceServerConfig`](./settings.md). Veja também [Configurações](settings.md).
 
 ![Workspace Server Config](./images/workspaceServerConfig.png)
 
@@ -135,7 +143,7 @@ Ou use a troca rápida disponível na barra de *status*.
 
 ![Workspace Server Config](./images/toggleSaveLocation.gif)
 
-A troca rápida aplica-se somente a área de trabalho corrente e se sobrepõem a configuração padrão ou por usuário. Detalhes em [User and Workspace Settings](https://code.visualstudio.com/docs/getstarted/settings).
+A troca rápida aplica-se somente a área de trabalho corrente e se sobrepõem a configuração por usuário. Detalhes em [User and Workspace Settings](https://code.visualstudio.com/docs/getstarted/settings).
 
 ## Sistema de Privilégios
 
@@ -162,6 +170,8 @@ EnableBlockNewConnection=<IP/name list>
 EnableStopServer=<IP/name list>
 ```
 
+`<IP/name list>`: Lista de estações com o privilégio liberado, identificada pelo seu endereço IP ou nome (*host name*) e separadas por vírgula.
+
 | Chave                      | Permissão                                 |
 | -------------------------- | ----------------------------------------- |
 | `AllowApplyPatch`          | Aplicar pacotes de atualização (*patchs*) |
@@ -172,8 +182,6 @@ EnableStopServer=<IP/name list>
 | `EnableSendMessage`        | Enviar mensagens                          |
 | `EnableBlockNewConnection` | Bloquear novas conexões                   |
 | `EnableStopServer`         | Encerrar o *appServer*                    |
-| | |
-| `<IP/name list>` | Lista de estações com o privilégio liberado, identificadas pelo seu endereço IP ou nome (*host name*) e separadas por vírgula. |
 
 > [!TIP]
 > Para liberar o privilégio a qualquer estação, coloque `*` (valor padrão) e coloque `0` (zero), para bloquear.
