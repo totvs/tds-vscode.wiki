@@ -32,17 +32,14 @@ Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP
 - [Linter](./linter.md) para análise de código estático
 - [Edição](./edition.md), [Formatação](./commands/formatting.md) e [Navegação](./dss/dss.md) de arquivos fontes suportados pelo **Protheus**.
 - [Compilação](./compilation.md) de fontes, pastas e da área de trabalho
-- [Depuração](./debugger.md) e execução (Local e _WebApp_)
-
----
-
-- [TDS Replay](https://github.com/totvs/tds-vscode/wiki/TDS-Replay) - Depuração de execução pré-gravada.
-- [Geração](docs/build-patch.md) e [aplicação](docs/apply-patch.md) de pacotes de atualizações (_patches_)
-- [Manutenção](docs/rpo.md) e [Inspeção](docs/rpo-inspector.md) do _RPO_
-- [Geração de cliente de serviço web](docs/ws-client-generation.md) (_Web Service_)
-- [Monitoramento](docs/monitor.md) de servidores
-- [RPO Seguro](docs/rpo.md#Token_de_RPO)
-- [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando. Da mesma forma que o **Eclipse**, essa extensão do VSCode possui uma ferramenta de compilação em linha de comando.
+- [Depuração](./debugger.md) e execução
+- [Geração](./build-patch.md) e [aplicação](docs/apply-patch.md) de pacotes de atualizações (_patches_)
+- [Manutenção](./rpo.md) e [Inspeção](./rpo-inspector.md) do _RPO_
+- [Geração de cliente de serviço web](./ws-client-generation.md) (_Web Service_)
+- [RPO Seguro](./rpo.md#token-de-rpo)
+- [TDS Replay](./tds-replay) para depuração de execução pré-gravada.
+- [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando.
+- [Monitoramento](./monitor.md) de servidores
 
 ## Como Instalar a Extensão
 

@@ -51,8 +51,7 @@ Ao invés de remover um _token_, apenas desabilitá-lo temporariamente passando 
 
 ## Outras funcionalidades
 
-### [Inspetor de Objetos](./rpo-inspector-object.md)
-### [Inspetor de Funções](./rpo-inspector-functions.md)
+### [Inspetor de Objetos e Funções](./rpo-inspector.md)
 ### [Aplicação de pacotes de atualização (_patch_)](./apply-patch.md)
 ### [Geração de pacotes de atualização (_patch_)](./build-patch.md)
 ### [Log de repositório](./rpo-log.md)
