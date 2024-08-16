@@ -1,4 +1,4 @@
-# TDS: Developer Support Subsystem
+# TDS: Developer Support Subsystem (DSS)
 
 O ***DSS*** (*Developer Support Subsystem*), é um sub-sistema que indexa alguns elementos (*tokens*) existentes nos códigos-fontes, permitindo a navegação rápida, assistente de assinatura, apresentação de ajuda/comentários e outros recursos.
 
@@ -9,7 +9,8 @@ Saiba nais a respeito em [Code Navigation](https://code.visualstudio.com/docs/ed
 - *Linter* ativo.
 - *DSS* em execução (inicio automático e em paralelo com o *Language Server*)
 
-> Resultados podem ser parciais devido ao processo de indexação em andamento e/ou pelas configurações nas chaves [`totvsLanguageServer.editor.index.cache`](#cache-de-navegação) e [`totvsLanguageServer.editor.linter.behavior`](../settings.md).
+> Resultados podem ser parciais devido ao processo de indexação em andamento e/ou pelas configurações nas chaves [`totvsLanguageServer.editor.index.cache`](../settings.md#navegação-dss) e [`totvsLanguageServer.editor.linter.behavior`](../settings.md#linter).
+>
 >
 > Recomenda-se que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em minúsculas de forma a manter a compatibilidade entre os diversos sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes.
 > Leia [Convenção para nomenclatura de File System em ambiente Linux](https://tdn.totvs.com/x/h8BICw).
@@ -70,7 +71,7 @@ Acionamento: Passe o ponteiro do *mouse* sobre o item a ser visualizado.
 
 ![Hover](./hover.gif)
 
-Para ajustar o comportamento ajuste o bloco `editor.hover` e o formato de apresentação, ajustando a propriedade `totvsLanguageServer.editor.hover`. Veja também [Settings](../settings.md#passagem-de-mouse-show-hover).
+Para ajustar o comportamento ajuste o bloco `editor.hover` e o formato de apresentação, ajustando a propriedade `totvsLanguageServer.editor.hover`. Veja também [Settings](../settings.md#edição).
 
 ### [Mostrar definições de um símbolo (*Show definitions of a symbol*)](https://code.visualstudio.com/api/language-extensions/programmatic-language-features#show-definitions-of-a-symbol)
 
@@ -100,8 +101,17 @@ Para configurar somente para fontes **TOTVS**, ajuste a propriedade  `totvsLangu
 
 > Usuários `Git`, `SVN`, `CVS` e similares: O conteúdo da pasta `.vscode/.advpl` é inicializado a cada sessão do **VS-Code**, portanto, recomenda-se ignorar essa pasta nos processos de versionamento.
 
-Por padrão, a extensão utiliza um *cache* em memória, que é gerado na inicialização da extensão.
-Em alguns casos, pode ser interessante manter esse *cache* entre sessões, ou seja, ter um *cache* persistente. Para mudar  o comportamento ajuste a propriedade `totvsLanguageServer.editor.index.cache`. Veja também [DSS: Cache](../settings.md#dss-cache).
+Por padrão, a extensão utiliza um *cache* em memória, que é gerado na inicialização da extensão. Em alguns casos, pode ser interessante manter esse *cache* entre sessões, ou seja, ter um *cache* persistente. Para mudar  o comportamento ajuste a propriedade `totvsLanguageServer.editor.index.cache`. Veja também [Edição](../settings.md#editor).
+
+| Opção | Comportamento |
+| ----- | ------------- |
+| `off` | O _cache_ desligado. |
+| `onMemory` | O _cache_ ligado e em memória. |
+| `onDisk` | O _cache_ é armazenado em disco, para uso nas próximas sessões. |
+
+A opção `off`, atuará somente nos fontes abertos para edição e o **DSS** terá  limitações em suas funcionalidades. A `onMemory`, o _cache_ é mantido em memória, sendo recriado a cada nova sessão de uso do **VS-Code**, com o  **DSS** totalmente funcional, incluindo arquivos não abertos para edição. A opção `onDisk`, persiste o _cache_ em disco, em diversos blocos (arquivos), procurando distribuir o custo de leitura/gravação (I/O) em disco e minimizando eventuais corrupções do _cache_.
+
+> Devido ao escopo de atuação da opção `off` em relação as demais opções, os resultados das ações de navegações e de informação, podem variar para o mesmo fonte e elemento.
 
 ## Ignorar pastas e arquivos
 

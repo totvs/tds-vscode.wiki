@@ -1,5 +1,9 @@
 # Testes automatizados
 
+> ** PROCESSO EM REVISÃO **
+
+<!--
+
 > Requisitos
 
 - servidor/ambiente que será usado no teste
@@ -136,3 +140,5 @@ Para trocar o valor da variável conforme o sistema operacional, como valor ``${
 	},
 ...
 ```
+
+-->

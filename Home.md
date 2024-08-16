@@ -40,6 +40,7 @@ Utilizando os protocolos de comunicação LSP (_Language Server Protocol_) e DAP
 - [TDS Replay](./tds-replay) para depuração de execução pré-gravada.
 - [TDS-Cli](https://github.com/totvs/tds-ls/blob/master/TDS-CLi.md) compilação por linha de comando.
 - [Monitoramento](./monitor.md) de servidores
+- [API pública](./exported-api.md.md) para extensão de funcionalidades.
 
 ## Como Instalar a Extensão
 
@@ -91,7 +92,9 @@ Veja [Suporte](./SUPPORT.md)
 
 ## Desenvolvimento Colaborativo
 
-Veja [Colaboração](./COLLABORATION.md).
+Para contribuir com o desenvolvimento da extensão, acesse [Git Hub TDS-VSCODE](https://github.com/totvs/tds-vscode), faça um _fork_ do projeto, implemente (ou melhore) a funcionalidade e crie um chamado _Pull Request_ que iremos analisar.
+
+Veja também: [TDS-VSCode - Desenvolvimento colaborativo (TEC)](https://www.youtube.com/watch?v=IGWh5ejxhHU)
 
 ## Extensões Recomendadas
 

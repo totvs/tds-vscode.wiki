@@ -8,7 +8,7 @@ Caso tenha problemas com a ferramenta e deseja suporte da equipe de desenvolvime
 
 - Reproduza a ocorrência e selecione a opção `Ctrl` + `Shift` + `P` digite `TOTVS: Off Logger Capture` ou na Barra inferior clique sobre o texto `Capturando logs...`. O capturador será encerrado e um arquivo chamado `tdsSupport.zip` será gerado. Anexe esse arquivo ao chamado.
 
-![Logger](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Logger.gif)
+![Logger](./images/logger.gif)
 
 ## Resolução de Problemas
 

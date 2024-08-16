@@ -4,16 +4,16 @@ Efetua procedimentos de compilação e recompilação de arquivos fontes e de re
 
 ## Requisitos
 
-- servidor/ambiente conectado
-- usuário autenticado (se requerido)
-- pastas para buscas de arquivos de definição (_includes_)
-- acesso exclusivo ao _RPO_
-- chave de compilação (apenas para _functions_ e _main functions_)
+- Servidor/ambiente conectado
+- Usuário autenticado (se requerido)
+- Pastas para buscas de arquivos de definição (_includes_)
+- Acesso exclusivo ao _RPO_
+- Chave de compilação ou _token_ de RPO (apenas para _functions_ e _main functions_)
 
 > Recomenda-se que pastas e arquivos não contenham caracteres especiais e/ou acentuados e sempre em minúsculas de forma a manter a compatibilidade entre os diversos sistemas operacionais suportados pelo **TDS-VSCode** e seus componentes.
 > Leia [Convenção para nomenclatura de File System em ambiente Linux](https://tdn.totvs.com/x/h8BICw).
-
->[!ALERT]
+>
+>
 > **Drives de rede** ou em **nuvem**.
 >
 > **Não** se deve utilizar drives de rede compartilhados, mesmo mapeados, ou drives na nuvem (Google Drive, OneDrive, etc.), pois eles podem causar comportamentos adversos como a compilação parcial de um fonte, por exemplo.
@@ -48,7 +48,7 @@ Após a compilação de múltiplos arquivos, existe a opção de abrir uma tabel
 
 Ao confirmar, uma tabela de resultados semelhante a abaixo será exibida, ordenada pela coluna de resultado.
 
-O comportamento pode ser modificado através da propriedade `totvsLanguageServer.showCompileResult`no arquivo `settings.json`. Veja [](./settings.md#resultado-de-compilação).
+O comportamento pode ser modificado através da propriedade `totvsLanguageServer.showCompileResult`no arquivo `settings.json`. Veja [Configurações](./settings.md#compilação).
 
 > A propriedade `totvsLanguageServer.askCompileResult`  esta depreciada em favor de `totvsLanguageServer.showCompileResult`. Caso a mesma tenha sido definida o comportamento para `true`, será o mesmo que `Sim, sempre` e se `false`, será o mesmo que `Não, sempre`.
 
@@ -66,14 +66,13 @@ Uma forma mais simples é configurar a chave [buildKillUser](https://centraldeat
 
 ## Configurações de Compilação
 
-O processo de compilação pode ter o seu compoprtamento modificado através da [configuração](./settings.md#compilação).
+O processo de compilação pode ter o seu comportamento modificado através das [Configurações](./settings.md#compilação).
 
 ## Compilação de _Function_ e _Main Function_
 
-Para compilar arquivos fontes que contenham _functions_ e/ou _main function_
-vovê precisa ter uma chave chave de compilação ou _token_.
+Para compilar arquivos fontes que contenham _functions_ e/ou _main function_ você precisa ter uma chave chave de compilação ou _token_.
 
-> A partir de **17/05/2019** todas as chaves devem ser regeradas utilizando o ID exibido neste assistente. Isse se faz necessário devido a inclusão do suporte de chave em em Linux e MAC, implementado nesta data.
+> A partir de **17/05/2019** todas as chaves devem ser regeradas utilizando o ID exibido neste assistente. Isso se faz necessário devido a inclusão do suporte de chave em em Linux e MAC, implementado nesta data.
 
 ![Compile Key](./images/compileKey.gif)
 
@@ -107,7 +106,7 @@ Veja detalhes em [_Includes_ Global](./commands/global-include.md).
 
 Para configurar por servidor, abra para edição o arquivo em modo texto (ícone semelhante a engrenagem no topo da visão) ou acione o menu de contexto e a opção `Configure Server View`.
 
-Localize a definição do servidor na sessão `configurations` e adicione/modifique a chave `includes`, com a lista de pastas a ser utilizada. Veja tambeem [](./server.md#configuração-de-includes).
+Localize a definição do servidor na sessão `configurations` e adicione/modifique a chave `includes`, com a lista de pastas a ser utilizada. Veja também [Configuração de Includes](./server.md#configuração-de-includes).
 
 ```JSON
 {

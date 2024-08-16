@@ -56,7 +56,7 @@ Para obter os dados da extensão **TDS-VScode** instalada selecione a visão _Ex
 
 ### Versão do **RPO (LIB)** e do **TOTVS Server**
 
-Para obter os dados do **RPO (LIB)** e do **TOTVS Server**, de qualquer ponto de execução de um **RPO** (acessado através de um _Smartclient_), acione `Shift` + `F6` e exporte as informações, obtendo algo semelhante a:
+Para obter os dados do **RPO (LIB)** e do **TOTVS Server**, de qualquer ponto de execução de um **RPO** (acessado através de um _SmartClient_), acione `Shift` + `F6` e exporte as informações, obtendo algo semelhante a:
 
 ```text
 Informações do TOTVS Server
@@ -81,7 +81,7 @@ Dicionário no banco de dados;Sim
 
 ## Geração de logs
 
-Para gerar os logs do **TDS-VSCode**,  adicione as linhas abaixo, no  arquivo `settings.json` dentro da pasta `.vscode` de seu projeto aberto.
+Para gerar os logs do **TDS-VSCode**, adicione as linhas abaixo, no arquivo [`settings.json`](../settings.md#language-server-ls-e-debug-adapter-da) dentro da pasta `.vscode` de seu projeto aberto.
 
 ```json
 ...

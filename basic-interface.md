@@ -32,7 +32,7 @@ Todas as mensagens emitidas pela extensão, são exibidas na visão `Output` (co
 
 Além do console de saída, notificações são emitidas com as principais ocorrências através de um _popup_ no canto inferior direito, também chamada de "notificação _toast_".
 
-Você pode configurar quais as mensagens serão exibidas caso ache a quantidade de notificações excessiva ajustando a propriedade `totvsLanguageServer.editor.show.notification`. Veja também [Settings](./settings.md).
+Você pode configurar quais as mensagens serão exibidas caso ache a quantidade de notificações excessiva ajustando a propriedade `totvsLanguageServer.editor.show.notification`. Veja também [Configurações](./settings.md#edição).
 
 ## Telas Específicas
 

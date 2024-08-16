@@ -40,7 +40,7 @@ Espero ter esclarecido porquê não deve usar ambiente "produção" ou compartil
 
 Se for utilizar o **SmartClient Desktop** no processo de depuração, é necessário que o sistema operacional onde o **TDS-Vscode** está sendo executado, esteja na lista de plataformas homologadas paro o **SmartClient Desktop** conforme [Sistemas operacionais homologados - SmartClient](https://tdn.totvs.com/display/tec/SmartClient+-+Sistemas+operacionais).
 
-Se for depurar via _WebApp_, é necessário que o navegador web a ser utilizado seja homologado. Verifique em [Navegadores homologados](https://tdn.totvs.com/display/tec/SmartClient+HTML+%28WebApp%29+-+Navegadores+homologados), se o seu esta homoogado.
+Se for depurar via _WebApp_, é necessário que o navegador web a ser utilizado seja homologado. Verifique em [Navegadores homologados](https://tdn.totvs.com/display/tec/SmartClient+HTML+%28WebApp%29+-+Navegadores+homologados), se o seu esta homologado.
 
 ### Criando um Executor com Assistente
 
@@ -107,12 +107,12 @@ A definição de executores encontra-se no arquivo `.vscode/launch.json` que, no
 }
 ```
 
-No caso de efetuar uma depuração via `WebApp`, é necessário informar qual o navegador web será utilizado. Configure o caminho completo do navegador web através da propriedade `totvsLanguageServer.web.navigator`. Veja detalhes em [Configurações](./seetings.md).
+No caso de efetuar uma depuração via `WebApp`, é necessário informar qual o navegador web será utilizado. Configure o caminho completo do navegador web através da propriedade `totvsLanguageServer.web.navigator`. Veja detalhes em [Configurações](./settings.md#depuração-e-execução).
 
-Caso queira modificar o comportamento do navegador no momento da sua inicialização, você pode informar uma lista de argumentos que serão passados para o navegador via linha de comandos. Por exemplo, para forçar a abertura de uma nova janela no `FireFox`, informe na propriedade `totvsLanguageServer.web.arguments` o valor `["-new-window"]`. Para maiores detalhes sobre opções do navegador, consulte a documentação[^1] dele e sobre a propriedade `totvsLanguageServer.web.navigator`, veja detalhes [Configurações](./seetings.md). 
+Caso queira modificar o comportamento do navegador no momento da sua inicialização, você pode informar uma lista de argumentos que serão passados para o navegador via linha de comandos. Por exemplo, para forçar a abertura de uma nova janela no `FireFox`, informe na propriedade `totvsLanguageServer.web.arguments` o valor `["-new-window"]`. Para maiores detalhes sobre opções do navegador, consulte a documentação[^1] dele e sobre a propriedade `totvsLanguageServer.web.navigator`, veja detalhes [Configurações](./settings.md#depuração-e-execução). 
 
 
-[^1]: Argumentos de linha de comando do Firefox. Acessado em Maio/2024.
+[^1]: Argumentos de linha de comando. Acessado em Maio/2024.
 
 | Navegador |
 | --------- |
@@ -211,7 +211,7 @@ Também é possível alterar essa opção durante o processo de depuração acio
 
 Ao iniciarmos uma depuração através de uma configuração `totvs_language_web_debug` o processo é praticamente o mesmo de uma depuração normal.
 
-A diferença será que ao invés de abrir o **Smartclient Desktop**, será aberta a URL do _WebApp_ configurado no executor no navegador configurado em `totvsLanguageServer.web.navigator`. Veja detalhes em [Configurações](./seetings.md).
+A diferença será que ao invés de abrir o **SmartClient Desktop**, será aberta a URL do _WebApp_ configurado no executor no navegador configurado em `totvsLanguageServer.web.navigator`. Veja detalhes em [Configurações](./settings.md#depuração-e-execução).
 
 ![Debug HTML](./images/debug-html.gif)
 

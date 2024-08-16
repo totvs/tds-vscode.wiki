@@ -1,6 +1,6 @@
 # Visão `TOTVS: Servers`
 
-Permitir gerenciar os servidores com os quais trabalha. Por padrão, a lista de servidores é armazenado na pasta do usuário, sub-pasta `.totvsls`. Os servidores aqui resgistrados ficam disponíveis para todas as áreas de trabalho. 
+Permitir gerenciar os servidores com os quais trabalha. Por padrão, a lista de servidores é armazenado na pasta do usuário, sub-pasta `.totvsls`. Os servidores aqui registrados ficam disponíveis para todas as áreas de trabalho. 
 
 Você pode definir uma lista de servidores por área de trabalho, ajustando [Local de gravação de servers.json](#local-de-gravação-de-serversjson).
 
@@ -61,8 +61,8 @@ Exemplo de um arquivo `servers.json`.
 {
   "version": "0.3.0",
   "includes": [
-    "m:\\protheus\\includes",
-    "m:\\protheus\\includes_tlpp"
+    "m:\\Protheus\\includes",
+    "m:\\Protheus\\includes_tlpp"
   ], 
   "permissions": {
     "authorizationtoken": ""
@@ -107,7 +107,7 @@ Exemplo de um arquivo `servers.json`.
 | `type`               | Tipo do servidor, pode ser:                                                            |
 |                       | - `totvs_server_protheus`, para servidores com suporte a Adv/PL. (versão ).                        
 |                       | - `totvs_server_logix`, para servidores com suporte a Adv/PL e 4GL.                     |
-|                       | - `totvs_server_totvstec`, para servidores com suporte a Adv/PL e 4GL, versão iqual ao superior 7.00.210324P (**Harpia**) .                     |
+|                       | - `totvs_server_totvstec`, para servidores com suporte a Adv/PL e 4GL, versão igual ao superior 7.00.210324P (**Harpia**) .                     |
 | `name`               | Identificação do servidor para humanos.                                                 |
 | `port`               | Porta de conexão.                                                                       |
 | `address`            | Endereço IP ou nome da estação do servidor.                                             |
@@ -122,7 +122,7 @@ Exemplo de um arquivo `servers.json`.
 | `rpoToken`[^1] | Informações sobre *token* de *RPO*. |
 
 [^1]: Não editar.
-[^2]: Necessário somente para desenvoledores internos. Veja também [Manutenção de RPO](./rpo.md#token-de-rpo).
+[^2]: Necessário somente para desenvolvedores internos. Veja também [Manutenção de RPO](./rpo.md#token-de-rpo).
 [^3]: Valor obtido automaticamente. Se houver problemas de conexão, remova-o para que este seja obtido novamente.
 
 ## Local de gravação de *servers.json*
@@ -135,7 +135,7 @@ Por padrão, o arquivo com os registros de servidores é armazenado no arquivo `
 | MacOS |`$HOME/.totvsls/settings.json` |
 | Linux | `$HOME/.totvsls/settings.json` |
 
-Caso deseje ter o registro de servidores por área de trabalho, ajustar [`totvsLanguageServer.workspaceServerConfig`](./settings.md). Veja também [Configurações](settings.md).
+Caso deseje ter o registro de servidores por área de trabalho, ajustar [`totvsLanguageServer.workspaceServerConfig`](./settings.md#diversos).
 
 ![Workspace Server Config](./images/workspaceServerConfig.png)
 
@@ -174,8 +174,8 @@ EnableStopServer=<IP/name list>
 
 | Chave                      | Permissão                                 |
 | -------------------------- | ----------------------------------------- |
-| `AllowApplyPatch`          | Aplicar pacotes de atualização (*patchs*) |
-| `AllowBuildPatch`          | Gerar pacotes de atualização (*patchs*)   |
+| `AllowApplyPatch`          | Aplicar pacotes de atualização (*patches*) |
+| `AllowBuildPatch`          | Gerar pacotes de atualização (*patches*)   |
 | `AllowCompile`             | Compilar fontes e recursos                |
 | `AllowMonitor`             | Acesso ao monitor de conexões             |
 | `EnableDisconnectUser`     | Desconectar usuários                      |

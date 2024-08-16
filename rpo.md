@@ -29,7 +29,7 @@ Selecione o servidor, acione o menu de contexto e a opção `RPO Check Integrity
 > Em caso de mau uso destas chaves ou tokens, por qualquer _outra parte_, que não a referida acima, a mesma irá se responsabilizar, direta ou regressivamente, única e exclusivamente, por todos os prejuízos, perdas, danos, indenizações, multas, condenações judiciais, arbitrais e administrativas e quaisquer outras despesas relacionadas ao mau uso, causados tanto à TOTVS quanto a terceiros, eximindo a TOTVS de toda e qualquer responsabilidade.
 Explicar ou direcionar para página que explique o _RPO Token_.
 
-> Esse recurso está disponivel em servidores da versão _7.00.210324P_ e superiores.
+> Esse recurso está disponível em servidores da versão _7.00.210324P_ e superiores.
 
 ### Solicitação
 

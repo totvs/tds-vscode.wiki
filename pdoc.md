@@ -1,4 +1,4 @@
-# TDS: ProheusDOC
+# TDS: ProtheusDOC
 
 > Requisitos
 
@@ -9,9 +9,9 @@
 
 ## Objetivo
 
-O objetivo do *ProtheusDOC* é permitir a autodocumentação dos programas-fontes escritos nas linguagens **TOTVS** (AdvPL/4GL).
+O objetivo do *ProtheusDOC* é permitir a documentação dos programas-fontes escritos nas linguagens suportadas **AdvPL**, **4GL** e variantes.
 
-O *ProtheusDOC*, é uma forma estruturada de escrever comentários, sobre funções, classes, métodos ou qualquer outro elemento de um programa-fonte TOTVS, que descreve a utilização deste elemento.
+É uma forma estruturada de escrever comentários, sobre funções, classes, métodos ou qualquer outro elemento de um programa-fonte, que descreve a utilização deste elemento.
 
 Essa documentação pode ser exportada em formato HTML ou *Markdown*, para que possa ser publicado.
 
@@ -19,31 +19,31 @@ Essa documentação pode ser exportada em formato HTML ou *Markdown*, para que p
 
 ### Completa
 
-```
+``
 /*/{Protheus.doc} \<id>
-Comentáro sucinto sobre a finalizada do elemento.
+Comentário sucinto sobre a finalizada do elemento.
 @type \<elementType>
 ...outras marcações ProtheusDOC...
 /*/
-```
+``
 
-A estrutura completa é formada por um bloco de comentários, iniciado com ``/*/{Protheus.doc} \<id>`` para AdvPL e ``{/{Protheus.doc} \<id>`` para o 4GL, onde ``\<id>`` é o nome do elemento sendo documentado. Na segunda linha do bloco*Protheus.doc*, coloca-se comentário sucinto. Após o comentário, informe a marcação ``@type \<type>``, onde ``\<elementType>``, identifica o tipo do elemento, pois é possível existirem identificadores de funções, métodos, classes, etc. com o mesmo nome. Isso faz-se necessário para indicar o final do comentário sucinto e para que a documentação seja apresentada de forma correta com base no contexto do elemento.
+A estrutura completa é formada por um bloco de comentários, iniciado com `/*/{Protheus.doc} \<id>` para AdvPL e `{/{Protheus.doc} \<id>` para o 4GL, onde `\<id>` é o nome do elemento sendo documentado. Na segunda linha do bloco*Protheus.doc*, coloca-se comentário sucinto. Após o comentário, informe a marcação `@type \<type>`, onde `\<elementType>`, identifica o tipo do elemento, pois é possível existirem identificadores de funções, métodos, classes, etc. com o mesmo nome. Isso faz-se necessário para indicar o final do comentário sucinto e para que a documentação seja apresentada de forma correta com base no contexto do elemento.
 
-O identificador (``\<id>``) precisa ser exatamente o nome da função ou da classe, ou ainda, na implementações dos métodos de uma classe, devem ser ``\<id da Classe>::\<id do Método>``.
+O identificador (`\<id>`) precisa ser exatamente o nome da função ou da classe, ou ainda, na implementações dos métodos de uma classe, devem ser `\<id da Classe>::\<id do Método>`.
 
 ### Simplificada
 
-```
+``
 //{PDoc} comentário sucinto sobre o elemento.
-```
+``
 
-Em váriaveis, propriedade e prototipação de métodos, pode-se utiliza o modo simplificado do ``PDoc``, que é composto por um comentário simples (uma linha) e será associado ao próximo elemento.
+Em variáveis, propriedade e prototipação de métodos, pode-se utilizar o modo simplificado do `PDoc`, que é composto por um comentário simples (uma linha) e que será associado ao próximo elemento.
 
 ## Exemplos de ProtheusDOC
 
 ### Função
 
-```
+``
 /*/{Protheus.doc} areaQuad
 Efetua o cálculo da área em quadriláteros.
 @type function
@@ -51,11 +51,11 @@ Efetua o cálculo da área em quadriláteros.
 /*/
 user function areaQuad(nBase, nAltura, nBaseMenor)
 ...código a ser executado...
-```
+``
 
 ### Classe: Prototipação
 
-```
+``
 /*/{Protheus.doc} TQuadrilateros
 Efetua o cálculo da área ou perímetro em quadriláteros.
 @type class
@@ -87,17 +87,17 @@ Cria o objeto para calcular área e perímetro de quadriláteros.
 @param base, numeric, medida da base do quadrilátero.
 @param altura, numeric, medida da altura do quadrilátero.
 ...outras marcações ProtheusDOC...
-@return object, instância do objeto ``TQuadrilateros``.
+@return object, instância do objeto `TQuadrilateros`.
 /*/
 method new(nBase as numeric, nAltura as numeric) class TQuadrilateros
     ...code...
 return self
 
 /*/{Protheus.doc} TQuadrilateros::base
-Recupera o valor atual da propriedade base. Se ``nValue`` for informado, ajusta
-o valor da propriedade ``base`` para ``nValue``.
+Recupera o valor atual da propriedade base. Se `nValue` for informado, ajusta
+o valor da propriedade `base` para `nValue`.
 @type method
-@param [nValue], numeric, nova medida da base do quadrilátero se informado.
+@param \[nValue], numeric, nova medida da base do quadrilátero se informado.
 ...outras marcações ProtheusDOC...
 @return numeric, base do quadrilátero.
 /*/
@@ -116,9 +116,7 @@ method area() as numeric class TQuadrilateros
     local nArea := -1
     ...code...
 return nArea
-```
-
-> Veja o fonte exemplo [AdvPL](https://) ou [TLPP], assim como a documentação gerada.
+``
 
 ## Marcações
 
@@ -143,9 +141,9 @@ As marcações aceitas pelo **ProtheusDOC**, são:
 | @deprecated \<deprecated-text> | Texto com comentários sobre a depreciação, como por exemplo, motivo e alternativa recomendada ou que pode ser utilizada.
 | @example \<example-text> | Cria uma entrada no tópico “Exemplos” no documento final.
 | @history \<date-text>,\<username-text>,<description-text> | Cria uma entrada no tópico “Histórico" no documento final, com as alterações efetuadas no código-fonte.
-| @sample \<example-text> | O mesmo que ``@example``.
+| @sample \<example-text> | O mesmo que `@example`.
 | @language \<language-text> | Idioma para o qual elemento está customizado.
-| @link \<link-text> | Cria uma ligação (*link*) para o *target* especificado (ver notas). O atributo ``label`` será apresentado ao desenvolvedor no lugar da URI e é opcional. Esta marcação deve ser utilizada como complemento as demais marcações.
+| @link \<link-text> | Cria uma ligação (*link*) para o *target* especificado (ver notas). O atributo `label` será apresentado ao desenvolvedor no lugar da URI e é opcional. Esta marcação deve ser utilizada como complemento as demais marcações.
 | @obs \<obs-text> | Adiciona uma entrada de observação no documento final.
 | @param \<parameter-name>\[,\<parameter-type>] \<description> | Adiciona uma especificação de parâmetro (de função ou método), identificando-o como \<parameter-name>.
 | @proptype \<proptype-text> | Indica o tipo da propriedade.

@@ -1,141 +1,298 @@
 # Configurações
 
-> Saiba mais sobre precedência de configurações em [User and Workspace Settings](https://vscode.readthedocs.io/en/latest/getstarted/settings/).
+Através das configurações do **VSCode** é possível alterar comportamentos do **TDS-VSCode**.
 
-Para alterar o comportamento do _linter_, acesse as configurações da extensões ([Settings](https://code.visualstudio.com/docs/getstarted/settings)), acessando na árvore da visão _settings_, ``extensions + TOTVS``.
+> Saiba sobre precedência de configurações e outras funcionalidades associadas a configuração em [User and Workspace Settings](https://code.visualstudio.com/docs/getstarted/settings).
 
-### Configurações `[4gl]` ou `[advpl]`
+Os valores informados nas configurações abaixo são os valores padrão, podendo ser alterados pelo usuário.
 
-> A formatação para AdvPL está parcialmente implementada.
+## Chaves Obsoletas
 
-- `"files.encoding": "windows1252" | "windows1251"`
+As chaves abaixo estão obsoletas e serão removidas em versões futuras. Isso pode acontecer em função de não ser mais necessário ou por outras razões.
 
-  Indica a codificação dos arquivos com código fonte. A codificação `windows1251` deve ser utilizada em fontes com _strings_ no alfabeto cirílico.
-
-- `"editor.formatOnType": true | false`
-
-  Habilita a formatação durante a digitação.
-
-- `"editor.formatOnPaste": true | false`
-
-  Habilita a formatação em blocos colados.
-
-- `"editor.formatOnSave": true | false`
-
-  Habilita a formatação ao salvar o arquivo.
-
-- `"editor.formatOnSaveMode": "file" | "modifications"`
-
-  Indica o modo de formatação ao salvar o arquivo.
-
-- `"editor.insertSpaces": auto | false | true`
-
-  Controla se o editor irá inserir espaços para tabulações. Se definido como `auto`, o valor será determinado com base no arquivo aberto.
-
-- `"editor.tabSize": auto | number`
-
-  Controla o tamanho de renderização da tabulação. Se definido como `auto`, o valor será determinado com base no arquivo aberto.
-
-- `"files.trimTrailingWhitespace": false | true`
-
-  Habilita a remoção de caracteres não significativos ao final da linha.
-
-### Configurações `4gl.formatter` ou `advpl.formatter`
-
-#### AdvPL
-
-Não se aplica.
-
-#### 4GL
-
-Chaves específicas para formatação de fontes 4GL.
-
-| Chave                                                  | Uso                                                               |
-| ------------------------------------------------------ | ----------------------------------------------------------------- |
-| `keywordsCase <upper \| lower \| ignore>`                | Coloca palavras-chaves em maiúsculas ou minúsculas. Padrão: `upper` |
-| `stringStyle <double-quotes \| single-quotes \| ignore>` | Usar aspas simples ou duplas em strings. Padrão: ignore           |
-
-### Exemplo com os valores padrão
-
-> Arquivo `settings.json`
-
-```JSON
+```json
 {
-  ...,
-  "[advpl]": {
-    "files.encoding": "windows1252",
-    "editor.formatOnType": false,
-    "editor.formatOnPaste": false,
-    "editor.formatOnSave": false,
-    "editor.formatOnSaveMode": "file",
-    "editor.tabSize": 4,
-    "editor.insertSpaces": false,
-    "files.trimTrailingWhitespace": false,
-  },
-  "[4gl]": {
-    "files.encoding": "windows1252",
-    "editor.formatOnType": false,
-    "editor.formatOnPaste": false,
-    "editor.formatOnSave": false,
-    "editor.formatOnSaveMode": "file",
-    "editor.tabSize": 4,
-    "editor.insertSpaces": false,
-    "files.trimTrailingWhitespace": false,
-  },
-  "4gl.formatter": {
-    "keywordsCase": "upper",
-    "stringStyle": "ignore",
-  }
-  ...,
+  //Pergunta sobre apresentação de tabelas de com resultados de compilação.
+  //Use totvsLanguageServer.showCompileResult
+  "totvsLanguageServer.askCompileResult": true,
+
 }
 ```
 
-# Trilha (_breadcrumbs_)
+## Formatação de Código
 
-Segue o padrão do **VS-Code**. Veja 
+```json
+{
+  //Formatação de código 4l
+  "4gl.formatter": {
+  //Coloca as palavras chaves da linguagem na caixa indicada.
+  // - upper: Maiúsculas
+  // - lower: Minúsculas
+  // - ignore: Manter original
+  "keywordsCase": "upper",
+  //Indica como as strings devem ser informadas
+  // - double-quotes: String entre aspas duplas
+  // - single-quotes: String entre aspas simples
+  // - ignore: String mantida como informada
+  "stringStyle": "ignore"",
+}
+```	
 
-# Passagem de _mouse_ (_Show hover_)
+## Código de Página de Arquivos fontes 
 
-![Hover[./hover-setup.png)
+> Obsoletos. Veja [Edição: AdvPL](#advpl).
 
-Os formatos disponíveis são:
+```json 
+{
+  //Pergunta se deve trocar a codificação de arquivos de fonte para CP-1252.
+  "totvsLanguageServer.askEncodingChange": true,
+  //Determina o código de página de arquivos de fontes.
+  // - cp1252: Recomendado para uso geral
+  // - cp1251: Recomendado para uso com alfabeto cirílico.
+  "totvsLanguageServer.filesystem.encoding": "cp1252",
+}
+```
 
-| Opção | Comportamento |
-| `off` | Desativa a apesentação. |
-| `plain text` | Apresenta a documentação em um formato simples. |
-| `markdown` | Apresenta a documentação formatada. |
+## Compilação
 
-> Para as duas últimas, `View > Text Editor > Hover: Enabled` deve estar habilitado.
+```json 
+{
+  //Limpa o console antes de iniciar o processo de compilação.
+  "totvsLanguageServer.clearConsoleBeforeCompile": false,
 
-## DSS: Cache
+  //Confirma compilação com erros/avisos
+  "totvsLanguageServer.compilation.commitWithErrorOrWarning": false,
 
- Para mudar o comportamento,  acesse `File > Preference > Settings`, filtre por `totvsLanguageServer.editor` e localize `Totvs Language Server › Editor › Index: Cache`, configurando o comportamento
+  //Gera arquivo de pré-processamento.
+  "totvsLanguageServer.compilation.generatePpoFile": false,
 
-| Opção | Comportamento |
-| ----- | ------------- |
-| `off` | O _cache_  desligado. |
-| `onMemory` | O _cache_ ligado e em memória. |
-| `onDisk` | O _cache_ é armazenado em disco, para uso nas próximas sessões. |
+  //Apresenta o comando de compilação detalhado.
+  "totvsLanguageServer.compilation.showPreCompiler": false,
 
-A opção `off`, atuará somente nos fontes abertos para edição e o **DSS** terá  limitações em suas funcionalidades. A `onMemory`, o _cache_ é mantido em memória, sendo recriado a cada nova sessão de uso do **VS-Code**, com o  **DSS** totalmente funcional, incluindo arquivos não abertos para edição. A opção `onDisk`, persiste o _cache_ em disco, em diversos blocos (arquivos), procurando distribuir o custo de leitura/gravação (I/O) em disco e minimizando eventuais corrupções do _cache_.
+  //Pasta de trabalho para compilação.
+  "totvsLanguageServer.compilation.tempDir": "",
 
-> Devido ao escopo de atuação da opção `off` em relação as demais opções, os resultados das ações de navegações e de informação, podem variar para o mesmo fonte e elemento.
+  //Habilita a aplicação de filtros na compilação em lote.
+  "totvsLanguageServer.folder.enableExtensionsFilter": true,
+
+  //Lista de extensões permitidas para compilação. 
+  //Quando aplicação de filtros estiver ativado, somente as extensões listadas serão compiladas.
+  "totvsLanguageServer.folder.extensionsAllowed": [
+    ".PRW",
+    ".PRX",
+    ".PRG",
+    ".PPX",
+    ".PPP",
+    ".TLPP",
+    ".APW",
+    ".APH",
+    ".APL",
+    ".AHU",
+    ".TRES",
+    ".PNG",
+    ".BMP",
+    ".RES",
+    ".4GL",
+    ".PER",
+    ".JS",
+    ".RPTDESIGN"
+  ],
+
+  //Indica se deve apresentar a tabela de resultados da compilação em lote.
+  // - true: Pergunta a cada compilação em lote.
+  // - false: Não apresenta a tabela de resultados.
+  // - yesAlways: Sempre apresenta a tabela de resultados.
+  // - noAlways: Nunca apresenta a tabela de resultados.
+  "totvsLanguageServer.showCompileResult": true
+
+  //Muda o foco para o log console durante compilação. 
+  "totvsLanguageServer.showConsoleOnCompile": true
+}
+```
+
+## Depuração e execução
+
+```json {
+  //Navegador web a ser utilizado para execução e depuração WebApp.
+  "totvsLanguageServer.web.navigator": "",
+
+  //Lista de argumentos a ser passados na linha de comando de execução do navegador web especificado, permitindo a personalização da execução.
+  "totvsLanguageServer.web.arguments": []
+}
+```
+
+## Edição
+
+```json 
+{
+  //Indica qual processo de auto completar deve ser utilizado.
+  // -Off: Desliga o auto completar
+  // -Basic: Utilizado o processo do VS-Code
+  // -LS: Utiliza o Language Server para auto completar.
+  "totvsLanguageServer.editor.autocomplete": "LS",
+
+  // Controla a ativação de `CodeLens` (detalhamento) sobre o fonte
+  "totvsLanguageServer.editor.codeLens": true,
+
+  // Controla como a apresentação é exibida ao passar o mouse.
+  // - off: Desliga essa funcionalidade
+  // - plaintext: Texto bruto
+  // - markDown: Texto formatado via Markdown
+  "totvsLanguageServer.editor.hover": "markdown",
+
+  // Cache de navegação (DSS) persistente
+  // - off: Desliga o cache
+  // - onMemory: Cache em memória
+  // - onDisk: Cache em disco
+  "totvsLanguageServer.editor.index.cache": "off",
 
 
-# Resultado de compilação
+  //Configuração específicas para linguagens suportadas e suas derivadas
+  [advpl | advpl-asp | 4gl]: {
+    //Força o uso de código de página dos arquivos fontes.
+    // - windows1252: Recomendado para uso geral. Equivale ao CP1252.
+    // - windows1251: Recomendado para uso alfabeto cirílico. Equivale ao CP1251.
+    "files.encoding": "windows1252"
 
-- `Sim`, pergunta a cada compilação em lote e abre a tabela de resultados.
-- `Sim, sempre`, abre a tabela de resultados a cada compilação em lote.
-- `Não`, pergunta a cada compilação em lote e não abre a tabela de resultados.
-- `Não, sempre`, não abre a tabela de resultados.
+    //Habilita a formatação durante a digitação.
+    "editor.formatOnType": false,
 
-# Compilação 
+    //Habilita a formatação em blocos no momento que são colados.
+    "editor.formatOnPaste": false,
 
-- `..| Clear Console Before Compile`: limpar o console antes de iniciar o processo
-- `..| Ask Compile Result`: solicita se deseja ver a tabela de resultados da compilação
-- `..| Generate PPO file`: gera o arquivo de pré-processamento (`PPO`)
-- `..| Show pre compiler`: apresenta o um log mais detalhado do processo
-- `..| Enable extension filter`: ativa o filtro para compilar apenas as extensões reconhecidas pelo editor e/ou plataforma **Protheus**
-- `..| Extension Allowed`: lista de extensões permitidas
-- `..| Show console on compile`: força a apresentação do console ao iniciar a compilação
+    //Habilita a formatação ao salvar o arquivo.
+    "editor.formatOnSave": false,
 
+    //Indica o modo de formatação ao salvar o arquivo.
+    // - file: Arquivo todo.
+    // - modifications: Somente partes modificadas.
+    "editor.formatOnSaveMode": "file",
+
+    //Controla se o editor irá inserir espaços para tabulações.
+    // - auto: Será determinado com base no arquivo aberto.
+    // - false: Não trocar tabulação por espaços.
+    // - true: Trocar tabulação por espaços.
+    "editor.insertSpaces": true,
+
+    //Controla o tamanho de renderização da tabulação.
+    // - auto: Valor será determinado com base no arquivo aberto.
+    // - number: Valor numérico indicando o tamanho da tabulação.
+    "editor.tabSize": 4
+
+    //Remove caracteres não significativos ao final da linha.
+    "files.trimTrailingWhitespace": false
+
+    //Insere um final de linha no final do arquivo, se necessário.
+    "files.insertFinalNewline": true,
+
+    //Caracteres de fim de linha (independe do sistema operacional).
+    "files.eol": "\r\n",
+
+    //Habilita a sintaxe destacada baseado na semântica da linguagem.
+    "editor.semanticHighlighting.enabled": true
+
+}
+```	
+
+## _Linter_
+
+```json 
+{
+  //Controla quando o _linter_ deve ser executado.
+  // - enable: Aplicar em todos os arquivos fontes da área de trabalho 
+  // - enableOnlyOpenFiles: Somente nos arquivos abertos (em edição)
+  // - disable: Desliga o _linter_
+  "totvsLanguageServer.editor.linter.behavior": "enableOnlyOpenFiles",
+  //Lista de pastas para busca de arquivos de definição ("includes").
+  //Não edite. Atualização automática.
+  "totvsLanguageServer.editor.linter.includes": [],
+
+```
+
+## Log e notificações
+
+```json 
+{
+  //Nível da notificação a ser apresentada.
+  // - none: Nenhuma notificação
+  // - only errors: Somente notificações de erros
+  // - errors and warnings: notificações de erros e avisos
+  // - errors warnings and infos: notificações de erros, avisos e informações
+  // - all: Todas as notificações
+  "totvsLanguageServer.editor.show.notification": "none"
+```
+
+## Navegação (DSS)
+
+```json
+{
+  //Controla a apresentação de assistente de assinatura.
+  "totvsLanguageServer.editor.signatureHelp": "true"
+}
+```
+
+## Diversos
+```json	
+{
+  //Código de localização para datas e números, a ser utilizada em algumas interfaces.
+  // (vazio): Usa o padrão do VS-Code, conforme o idioma usado no mesmo.
+  // Valores mais comuns:
+  // - pt: Formato português (europeu)
+  // - pt-BR: Formato brasileiro
+  // - ru: Formato russo
+  // Veja também: 
+  // - https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl
+  // - https://www.rfc-editor.org/bcp/bcp47.txt
+  "totvsLanguageServer.formatLocale": "",
+
+  //Controla a apresentação de cabeçalho no log do LS.
+  "totvsLanguageServer.showBanner": true,
+
+  //Indica se o último servidor conectado em sessão anterior, seja reconectado em um nova sessão. 
+  "totvsLanguageServer.reconnectLastServer": true
+
+  //Controla a apresentação do uso do LS. Ao desativar, será apresentado relatório.
+  "totvsLanguageServer.usageInfoConfig": false
+
+  //Controla o local onde o arquivo de servidores (server.json) é armazenado. Se `false`, armazena na área do usuário, se `true` na área de trabalho.
+  "totvsLanguageServer.workspaceServerConfig": false
+
+}
+```
+
+## _Language Server_ (LS) e _Debug Adapter_ (DA)
+
+Configurações especificas para depuração. Use somente sob orientação.
+
+```json
+{
+  // Lista de argumentos para o LS.
+  // - --log-file=<filename>.log: arquivo para gravação do log
+  // - --verbose: Habilita o modo prolixo (mais detalhado)
+  // - --wait-for-attach=<number>: atrasa a inicialização
+  // - --debug-ls: detalhes de depuração do LS
+  // - --trace-compile: detalhes de depuração da compilação/linter
+  // - --log-file-append=<filename>.log: arquivo de gravação de log entre sessões.
+  "totvsLanguageServer.launch.args": []
+
+  //Controla a visualização da comunicação (troca de mensagens) com o DA.
+  // - off: Desliga a exibição
+  // - message: Exibe mensagens de comunicação
+  // - verbose: Exibe mensagens de comunicação e dados de depuração
+  "totvsLanguageServer.trace.debug": "off",
+
+  //Controla a visualização da comunicação (troca de mensagens) com o LS.
+  // - off: Desliga a exibição
+  // - message: Exibe mensagens de comunicação
+  // - verbose: Exibe mensagens de comunicação e dados de depuração
+  "totvsLanguageServer.trace.server": "off"
+}
+```
+## WebMonitor
+
+```json	
+{
+  //Informa a URL de acesso ao WebMonitor. Se não informada será utilizado o endereço do servidor corrente.
+  "totvsLanguageServer.url.webMonitor": ""
+}
+```

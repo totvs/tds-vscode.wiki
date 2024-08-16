@@ -16,7 +16,7 @@ Este recurso ajudará o desenvolvedor a identificar problemas antes de efetuar a
 
 ## Comportamento do _linter_
 
-Por padrão, este vem ativado somente para aplicação em arquivos abertos. Para alterar o comportamento, ajuste a propriedade `totvsLanguageServer.editor.linter.behavior`. Veja [Settings](./settings.md).
+Por padrão, este vem ativado somente para aplicação em arquivos abertos. Para alterar o comportamento, ajuste a propriedade `totvsLanguageServer.editor.linter.behavior`. Veja [Configurações](./settings.md#linter).
 
 ![Comportamento do _linter_](./images/linter-settings.png)
 
