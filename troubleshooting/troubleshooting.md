@@ -1,4 +1,4 @@
-# Resolução de problemas
+# Resolução de Problemas
 
 > [!ALERT]
 > O **VS-Code** pode apresentar problemas em suas funcionalidades em sistemas operacionais da linha **Windows Server**. Veja os requisitos para uso em [Requirements](https://code.visualstudio.com/docs/supporting/requirements).
