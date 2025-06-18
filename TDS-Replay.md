@@ -35,10 +35,42 @@ das informações, e está disponível a partir das seguintes versões:
 * Deve-se chamar o módulo diretamente ou usar o SIGAADV.
 * O log é feito por thread. O Programa Inicial SIGAADV e o Programa Inicial que chama diretamente os módulos (SIGACOM por exemplo) abre apenas uma thread, sem abas. Já o SIGAMDI abre uma thread por aba aberta. Desta forma, o log valerá apenas para a aba aberta em que for iniciado.
 
-# Obtendo os dados para investigação
+# Obtendo os dados para investigação (Webapp com "Central de Diagnóstico")
 
-Agora a obtenção dos dados poderá ser feita **diretamente pelo usuário**
-do sistema, da seguinte maneira:
+A obtenção dos dados poderá ser feita **diretamente pelo usuário** do sistema, da seguinte maneira:
+
+1.  Acesse a rotina que deve ser investigada a partir do ERP TOTVS.
+
+2.  Para iniciar a gravação da ocorrência pressione **Shift+F6**, abrindo a "Central de Diagnóstico" com as informações do sistema.
+
+3. Selecione o menu "Replay" na barra de navegação vertical do lado esquerdo.
+
+![image](https://github.com/user-attachments/assets/08001b5d-5c8c-4542-8f4a-483ff93ad0f7)
+
+4. Em "Onde Salvar?", defina o local onde será gerado o arquivo de Replay.
+
+5. Confirme com o Suporte da TOTVS a necessidade de **Incluir fontes da LIB**, caso necessário marque a opção.
+
+6.  Pressione o botão **Iniciar**, aguarde o início do processo, e selecione "Sair" na barra de navegação vertical do lado esquerdo.
+
+7.  Execute a rotina até o ponto que reproduza a ocorrência / problema.
+
+8.  Caso haja uma falha crítica que interrompa a execução do sistema, o arquivo será automaticamente salvo.
+
+9.  Em qualquer outro caso de falha, como cálculo, processo, etc, pressione novamente **Shift+F6** e selecione novamente o menu "Replay" na barra de navegação vertical do lado esquerdo.
+
+10. Pressione o botão **Finalizar**.
+
+11. O arquivo com as informações será gerado na pasta definida anteriormente.
+
+12. Anexe o arquivo gerado ao seu chamado.
+- ![](https://github.com/ricardomansano/Exemplos/blob/master/tdsreplay_file_generate.png).
+
+13. Por fim, caso ainda não tenha feito, selecione "Sair" na barra de navegação vertical do lado esquerdo.
+
+# Obtendo os dados para investigação (Smartclient Desktop)
+
+Agora a obtenção dos dados poderá ser feita **diretamente pelo usuário** do sistema, da seguinte maneira:
 
 1.  Acesse a rotina que deve ser investigada a partir do ERP TOTVS.
 
