@@ -419,6 +419,70 @@ Em [Debug Console: configuração visual](https://github.com/totvs/tds-vscode/wi
 
 ![Logger](https://raw.githubusercontent.com/totvs/tds-vscode/master/docs/gifs/Logger.gif)
 
+### Configuração manual para gerar logs
+
+Para gerar os logs **"Gerais"** adicione as linhas abaixo, em seu arquivo **"settings.json"** dentro da pasta _".vscode"_ de seu projeto aberto.
+```
+"totvsLanguageServer.launch.args": [
+    "--log-file=totvsls.log",
+    "--record=totvsls"
+]
+```
+O arquivo **"settings.json"** deve ficar como a seguir, observem a vírgula que foi introduzida, pois existem outras configurações, caso contrário o arquivo JSON acusará problema de parse:
+```
+{
+    "totvsLanguageServer.launch.args": [
+        "--log-file=totvsls.log",
+        "--record=totvsls"
+    ],
+    "totvsLanguageServer.welcomePage": false,
+    "totvsLanguageServer.askCompileResult": true,
+    "totvsLanguageServer.askEncodingChange": false
+}
+```
+
+> Reinicie seu TDS VS Code após esta configuração para que surta efeito.
+
+Os arquivos **"totvsls.log"**, **"totvsls_in.log"** e **"totvsls_out.log"** serão gerados na raiz do projeto aberto.
+
+Caso o problema no 'tds-vscode' esteja causando reinícios com a mensagem "Connection to server got closed. Server will restart." aparecendo no "Output", os logs acima não terão informações importantes sendo necessário adcionar uma linha conforme abaixo:
+```
+{
+    "totvsLanguageServer.launch.args": [
+        "--log-file=totvsls.log",
+        "--log-file-append=totvsls-full.log",
+        "--record=totvsls"
+    ],
+    "totvsLanguageServer.welcomePage": false,
+    "totvsLanguageServer.askCompileResult": true,
+    "totvsLanguageServer.askEncodingChange": false
+}
+```
+E neste caso nos envie o log completo **"totvsls-full.log"** que deve conter informações que possam ajudar a identificar o problema.
+
+Se o problema for relacionado a depuração, além dos logs **"Gerais"** deve ser gerado o log de **"Depuração"**. Adicione a linha abaixo, na seção _"configurations"_ em seu arquivo **"launch.json"** dentro da pasta _".vscode"_ de seu projeto aberto.
+```
+"logFile": "${workspaceFolder}/dap.log"
+```
+O arquivo **"launch.json"** deve ficar como a seguir, observem que uma vírgula foi adicionada a linha anterior, caso contrário o arquivo JSON acusará problema de parse:
+```
+...
+"configurations": [
+ {
+  "type": "totvs_language_web_debug",
+  "request": "launch",
+  "name": "Smart Client Webapp Debug",
+  "program": "${command:AskForProgramName}",
+  "cwb": "${workspaceFolder}",
+  "isMultiSession": true,
+  "enableTableSync": true,
+  "logFile": "${workspaceFolder}/dap.log"
+ }
+],
+...
+```
+O arquivo **"dap.log"** será gerado na raiz do projeto aberto.
+
 ### Desenvolvimento Colaborativo
 
 * Se deseja contribuir com o desenvolvimento do plugin, acesse [Git Hub TDS-VSCODE](https://github.com/totvs/tds-vscode), faça seu commit que iremos analisar!
